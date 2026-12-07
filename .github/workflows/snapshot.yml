@@ -18,7 +18,7 @@ jobs:
           java-version: 25
           distribution: temurin
           cache: maven
-          server-id: central
+          server-id: central-snapshots
           server-username: CENTRAL_USERNAME
           server-password: CENTRAL_PASSWORD
       - run: $MVN deploy -DskipTests
@@ -40,7 +40,7 @@ jobs:
           java-version: 25
           distribution: temurin
           cache: maven
-          server-id: central
+          server-id: central-snapshots
           server-username: CENTRAL_USERNAME
           server-password: CENTRAL_PASSWORD
       - run: $MVN deploy -DskipTests
