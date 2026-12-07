@@ -15,6 +15,11 @@
  */
 package org.jboss.elemento.logger;
 
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+import java.nio.charset.StandardCharsets;
+
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -23,6 +28,7 @@ import static org.jboss.elemento.logger.Level.ERROR;
 import static org.jboss.elemento.logger.Level.INFO;
 import static org.jboss.elemento.logger.Level.OFF;
 import static org.jboss.elemento.logger.Level.WARN;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
@@ -31,11 +37,31 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class LoggerTest {
 
+    private static final String TIMESTAMP = "\\d{2}:\\d{2}:\\d{2}\\.\\d{3}";
+
+    private PrintStream originalOut;
+    private PrintStream originalErr;
+    private ByteArrayOutputStream out;
+    private ByteArrayOutputStream err;
+
     @BeforeEach
     void beforeEach() {
         Logger.level = INFO;
         Logger.loggers.clear();
         Logger.levelOverrides.levels.clear();
+
+        originalOut = System.out;
+        originalErr = System.err;
+        out = new ByteArrayOutputStream();
+        err = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(out, true, StandardCharsets.UTF_8));
+        System.setErr(new PrintStream(err, true, StandardCharsets.UTF_8));
+    }
+
+    @AfterEach
+    void afterEach() {
+        System.setOut(originalOut);
+        System.setErr(originalErr);
     }
 
     @Test
@@ -154,5 +180,95 @@ class LoggerTest {
         assertFalse(bar.isEnabled(DEBUG));
 
         assertTrue(extra.isEnabled(DEBUG));
+    }
+
+    // ------------------------------------------------------ JVM output
+
+    @Test
+    void warnOnJvm() {
+        Logger.getLogger("test").warn("boom");
+
+        assertEquals("", out());
+        assertTrue(err().matches(TIMESTAMP + " WARN  \\[ {19}test\\] boom\\R"), err());
+    }
+
+    @Test
+    void errorWithParamsOnJvm() {
+        Logger.getLogger("test").error("Failed to load %s: %d", "foo", 404);
+
+        assertTrue(err().matches(TIMESTAMP + " ERROR \\[ {19}test\\] Failed to load foo: 404\\R"), err());
+    }
+
+    @Test
+    void infoOnJvm() {
+        Logger.getLogger("test").info("hello %s", "world");
+
+        assertTrue(out().matches(TIMESTAMP + " INFO  \\[ {19}test\\] hello world\\R"), out());
+        assertEquals("", err());
+    }
+
+    @Test
+    void disabledLevelWritesNothing() {
+        Logger.getLogger("test").debug("hidden");
+
+        assertEquals("", out());
+        assertEquals("", err());
+    }
+
+    @Test
+    void setLevelOnJvm() {
+        Logger.setLevel(DEBUG);
+        Logger.setLevel("foo", WARN);
+        Logger.resetLevel("foo");
+
+        assertEquals(lines("Set global log level to DEBUG", "Set log level for foo to WARN",
+                "Log level for foo has been reset to global log level (DEBUG)"), out());
+    }
+
+    @Test
+    void groupOnJvm() {
+        Logger logger = Logger.getLogger("test");
+        logger.groupInfo("group");
+        logger.info("nested");
+        logger.groupEnd();
+        logger.info("top");
+
+        String[] lines = out().split("\\R");
+        assertEquals(3, lines.length);
+        assertTrue(lines[0].matches(TIMESTAMP + " INFO  \\[ {19}test\\] group"), lines[0]);
+        assertTrue(lines[1].matches("  " + TIMESTAMP + " INFO  \\[ {19}test\\] nested"), lines[1]);
+        assertTrue(lines[2].matches(TIMESTAMP + " INFO  \\[ {19}test\\] top"), lines[2]);
+    }
+
+    @Test
+    void timerOnJvm() {
+        Logger logger = Logger.getLogger("test");
+        String timer = logger.timeInfo("timer");
+        logger.timeInfoLog(timer, "step");
+        logger.timeEnd(timer);
+
+        String[] lines = out().split("\\R");
+        assertEquals(2, lines.length);
+        assertTrue(lines[0].matches(TIMESTAMP + " INFO  \\[ {19}test\\] timer: \\d+\\.\\d{3} ms step"), lines[0]);
+        assertTrue(lines[1].matches(TIMESTAMP + " INFO  \\[ {19}test\\] timer: \\d+\\.\\d{3} ms - timer ended"),
+                lines[1]);
+    }
+
+    // ------------------------------------------------------ helper
+
+    private String out() {
+        return out.toString(StandardCharsets.UTF_8);
+    }
+
+    private String err() {
+        return err.toString(StandardCharsets.UTF_8);
+    }
+
+    private static String lines(String... lines) {
+        StringBuilder builder = new StringBuilder();
+        for (String line : lines) {
+            builder.append(line).append(System.lineSeparator());
+        }
+        return builder.toString();
     }
 }

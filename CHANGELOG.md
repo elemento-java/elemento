@@ -7,6 +7,11 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Make `Logger` usable on the JVM (e.g., in unit tests of shared code). On the JVM, log output goes to `System.out` / `System.err` instead of `console`, while the browser code path is unchanged ([#423](https://github.com/elemento-java/elemento/issues/423))
+- Fix `Logger.initFrom(Location, String)` ignoring the custom query parameter
+
 ## [2.7.0] - 2026-12-07
 
 ### Added

@@ -18,15 +18,11 @@ package org.jboss.elemento.logger;
 import java.util.HashMap;
 import java.util.Map;
 
-import elemental2.core.JsDate;
 import elemental2.dom.Location;
 import elemental2.dom.URLSearchParams;
 import jsinterop.annotations.JsMethod;
-import jsinterop.annotations.JsPackage;
 import jsinterop.base.Js;
 
-import static elemental2.core.JsArray.asJsArray;
-import static elemental2.dom.DomGlobal.console;
 import static org.jboss.elemento.logger.Level.DEBUG;
 import static org.jboss.elemento.logger.Level.ERROR;
 import static org.jboss.elemento.logger.Level.INFO;
@@ -69,6 +65,10 @@ import static org.jboss.elemento.logger.Level.WARN;
  *     <li><code>org.jboss.elemento.logger.Logger.resetLevel(String category)</code> - resets the log level for the category to the global log level</li>
  * </ul>
  * Please use the fully qualified name!
+ * <p>
+ * The logger can also be used on the JVM, e.g., in unit tests of code that is shared between the browser and the JVM. On
+ * the JVM, the output is written to {@link System#out} (debug and info) and {@link System#err} (warn and error) using the
+ * same log format.
  *
  * @see <a
  * href="https://developer.mozilla.org/en-US/docs/Web/API/console/log_static">https://developer.mozilla.org/en-US/docs/Web/API/console/log_static</a>
@@ -85,9 +85,21 @@ public class Logger {
     static final Map<String, Logger> loggers = new HashMap<>();
     static final LevelOverrides levelOverrides = new LevelOverrides();
     static Level level = DEFAULT_LEVEL;
+    private static LogSink sink = new ConsoleSink();
+
+    // J2CL and GWT strip members annotated with @GwtIncompatible. So the JVM sink
+    // replaces the console sink on the JVM only, while the browser keeps using the console.
+    @GwtIncompatible("JVM only")
+    private static final boolean JVM_SINK_INSTALLED = installJvmSink();
 
     static {
         loggers.put(ROOT_CATEGORY, ROOT_LOGGER);
+    }
+
+    @GwtIncompatible("JVM only")
+    private static boolean installJvmSink() {
+        sink = new JvmSink();
+        return true;
     }
 
     // ------------------------------------------------------ static API
@@ -106,14 +118,14 @@ public class Logger {
     public static void initFrom(Location location, String queryParameter) {
         if (!location.search.isEmpty()) {
             URLSearchParams query = new URLSearchParams(location.search);
-            if (query.has(LOG_LEVEL_PARAMETER)) {
+            if (query.has(queryParameter)) {
                 String logLevel = query.get(queryParameter);
                 try {
                     Level level = Level.valueOf(logLevel.toUpperCase());
                     Logger.setLevel(level);
                 } catch (IllegalArgumentException e) {
-                    console.error("Cannot init log level from query parameter '%s'. Invalid level: '%s'",
-                            queryParameter, level);
+                    sink.log(ERROR, "Cannot init log level from query parameter '%s'. Invalid level: '%s'",
+                            queryParameter, logLevel);
                 }
             }
         }
@@ -147,7 +159,7 @@ public class Logger {
      */
     public static void setLevel(Level level) {
         Logger.level = level;
-        console.info("Set global log level to %s", level.name());
+        sink.log(INFO, "Set global log level to %s", level.name());
     }
 
     /**
@@ -159,7 +171,7 @@ public class Logger {
     public static void setLevel(String category, Level level) {
         levelOverrides.addLevel(category, level);
         applyOverrides();
-        console.info("Set log level for %s to %s", category, level.name());
+        sink.log(INFO, "Set log level for %s to %s", category, level.name());
     }
 
     /**
@@ -171,7 +183,7 @@ public class Logger {
     public static void resetLevel(String category) {
         levelOverrides.removeLevel(category);
         applyOverrides();
-        console.info("Log level for %s has been reset to global log level (%s)", category, Logger.level.name());
+        sink.log(INFO, "Log level for %s has been reset to global log level (%s)", category, Logger.level.name());
     }
 
     @JsMethod(name = "setLevel")
@@ -182,13 +194,13 @@ public class Logger {
                 // just one parameter: category == level
                 setLevel(Level.valueOf(category.toUpperCase()));
             } catch (IllegalArgumentException e) {
-                console.error("Cannot set global log level. Invalid level: '%s'", category);
+                sink.log(ERROR, "Cannot set global log level. Invalid level: '%s'", category);
             }
         } else {
             try {
                 setLevel(category, Level.valueOf(level.toUpperCase()));
             } catch (IllegalArgumentException e) {
-                console.error("Cannot set log level for '%s'. Invalid level: '%s'", category, level);
+                sink.log(ERROR, "Cannot set log level for '%s'. Invalid level: '%s'", category, level);
             }
         }
     }
@@ -215,107 +227,25 @@ public class Logger {
 
     public void debug(String message, Object... params) {
         if (isEnabled(DEBUG)) {
-            String formatted = format(DEBUG, message);
-            if (params == null || params.length == 0) {
-                console.debug(formatted);
-            } else {
-                // I wish there was another way to pass the variable arguments to console.debug()
-                // But 'console.debug(formatted, params)' does not work as expected :-(
-                Object[] p = adjustParams(params);
-                switch (params.length) {
-                    // @formatter:off
-                    case  1: console.debug(formatted, p[0]); break;
-                    case  2: console.debug(formatted, p[0], p[1]); break;
-                    case  3: console.debug(formatted, p[0], p[1], p[2]); break;
-                    case  4: console.debug(formatted, p[0], p[1], p[2], p[3]); break;
-                    case  5: console.debug(formatted, p[0], p[1], p[2], p[3], p[4]); break;
-                    case  6: console.debug(formatted, p[0], p[1], p[2], p[3], p[4], p[5]); break;
-                    case  7: console.debug(formatted, p[0], p[1], p[2], p[3], p[4], p[5], p[6]); break;
-                    case  8: console.debug(formatted, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7]); break;
-                    case  9: console.debug(formatted, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8]); break;
-                    case 10: console.debug(formatted, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8], p[9]); break;
-                    default: console.debug(formatted, asJsArray(p));
-                    // @formatter:on
-                }
-            }
+            sink.log(DEBUG, format(DEBUG, message), params);
         }
     }
 
     public void info(String message, Object... params) {
         if (isEnabled(INFO)) {
-            String formatted = format(INFO, message);
-            if (params == null || params.length == 0) {
-                console.info(formatted);
-            } else {
-                Object[] p = adjustParams(params);
-                switch (params.length) {
-                    // @formatter:off
-                    case  1: console.info(formatted, p[0]); break;
-                    case  2: console.info(formatted, p[0], p[1]); break;
-                    case  3: console.info(formatted, p[0], p[1], p[2]); break;
-                    case  4: console.info(formatted, p[0], p[1], p[2], p[3]); break;
-                    case  5: console.info(formatted, p[0], p[1], p[2], p[3], p[4]); break;
-                    case  6: console.info(formatted, p[0], p[1], p[2], p[3], p[4], p[5]); break;
-                    case  7: console.info(formatted, p[0], p[1], p[2], p[3], p[4], p[5], p[6]); break;
-                    case  8: console.info(formatted, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7]); break;
-                    case  9: console.info(formatted, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8]); break;
-                    case 10: console.info(formatted, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8], p[9]); break;
-                    default: console.info(formatted, asJsArray(p));
-                    // @formatter:on
-                }
-            }
+            sink.log(INFO, format(INFO, message), params);
         }
     }
 
     public void warn(String message, Object... params) {
         if (isEnabled(WARN)) {
-            String formatted = format(WARN, message);
-            if (params == null || params.length == 0) {
-                console.warn(formatted);
-            } else {
-                Object[] p = adjustParams(params);
-                switch (params.length) {
-                    // @formatter:off
-                    case  1: console.warn(formatted, p[0]); break;
-                    case  2: console.warn(formatted, p[0], p[1]); break;
-                    case  3: console.warn(formatted, p[0], p[1], p[2]); break;
-                    case  4: console.warn(formatted, p[0], p[1], p[2], p[3]); break;
-                    case  5: console.warn(formatted, p[0], p[1], p[2], p[3], p[4]); break;
-                    case  6: console.warn(formatted, p[0], p[1], p[2], p[3], p[4], p[5]); break;
-                    case  7: console.warn(formatted, p[0], p[1], p[2], p[3], p[4], p[5], p[6]); break;
-                    case  8: console.warn(formatted, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7]); break;
-                    case  9: console.warn(formatted, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8]); break;
-                    case 10: console.warn(formatted, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8], p[9]); break;
-                    default: console.warn(formatted, asJsArray(p));
-                    // @formatter:on
-                }
-            }
+            sink.log(WARN, format(WARN, message), params);
         }
     }
 
     public void error(String message, Object... params) {
         if (isEnabled(ERROR)) {
-            String formatted = format(ERROR, message);
-            if (params == null || params.length == 0) {
-                console.error(formatted);
-            } else {
-                Object[] p = adjustParams(params);
-                switch (params.length) {
-                    // @formatter:off
-                    case  1: console.error(formatted, p[0]); break;
-                    case  2: console.error(formatted, p[0], p[1]); break;
-                    case  3: console.error(formatted, p[0], p[1], p[2]); break;
-                    case  4: console.error(formatted, p[0], p[1], p[2], p[3]); break;
-                    case  5: console.error(formatted, p[0], p[1], p[2], p[3], p[4]); break;
-                    case  6: console.error(formatted, p[0], p[1], p[2], p[3], p[4], p[5]); break;
-                    case  7: console.error(formatted, p[0], p[1], p[2], p[3], p[4], p[5], p[6]); break;
-                    case  8: console.error(formatted, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7]); break;
-                    case  9: console.error(formatted, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8]); break;
-                    case 10: console.error(formatted, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8], p[9]); break;
-                    default: console.error(formatted, asJsArray(p));
-                    // @formatter:on
-                }
-            }
+            sink.log(ERROR, format(ERROR, message), params);
         }
     }
 
@@ -355,32 +285,11 @@ public class Logger {
     }
 
     public void groupEnd() {
-        console.groupEnd();
+        sink.groupEnd();
     }
 
     private void group(String formatted, Object... params) {
-        if (params == null || params.length == 0) {
-            console.group(formatted);
-        } else {
-            // I wish there was another way to pass the variable arguments to console.group()
-            // But 'console.group(formatted, params)' does not work as expected :-(
-            Object[] p = adjustParams(params);
-            switch (params.length) {
-                // @formatter:off
-                case  1: console.group(formatted, p[0]); break;
-                case  2: console.group(formatted, p[0], p[1]); break;
-                case  3: console.group(formatted, p[0], p[1], p[2]); break;
-                case  4: console.group(formatted, p[0], p[1], p[2], p[3]); break;
-                case  5: console.group(formatted, p[0], p[1], p[2], p[3], p[4]); break;
-                case  6: console.group(formatted, p[0], p[1], p[2], p[3], p[4], p[5]); break;
-                case  7: console.group(formatted, p[0], p[1], p[2], p[3], p[4], p[5], p[6]); break;
-                case  8: console.group(formatted, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7]); break;
-                case  9: console.group(formatted, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8]); break;
-                case 10: console.group(formatted, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8], p[9]); break;
-                default: console.group(formatted, asJsArray(p));
-                // @formatter:on
-            }
-        }
+        sink.group(formatted, params);
     }
 
     // ------------------------------------------------------ timers
@@ -388,7 +297,7 @@ public class Logger {
     public String timeDebug(String message) {
         if (isEnabled(DEBUG)) {
             String timer = format(DEBUG, message);
-            console.time(timer);
+            sink.time(timer);
             return timer;
         }
         return null;
@@ -403,7 +312,7 @@ public class Logger {
     public String timeInfo(String message) {
         if (isEnabled(INFO)) {
             String timer = format(INFO, message);
-            console.time(timer);
+            sink.time(timer);
             return timer;
         }
         return null;
@@ -418,7 +327,7 @@ public class Logger {
     public String timeWarn(String message) {
         if (isEnabled(WARN)) {
             String timer = format(WARN, message);
-            console.time(timer);
+            sink.time(timer);
             return timer;
         }
         return null;
@@ -433,7 +342,7 @@ public class Logger {
     public String timeError(String message) {
         if (isEnabled(ERROR)) {
             String timer = format(ERROR, message);
-            console.time(timer);
+            sink.time(timer);
             return timer;
         }
         return null;
@@ -446,69 +355,16 @@ public class Logger {
     }
 
     public void timeEnd(String timer) {
-        console.timeEnd(timer);
+        sink.timeEnd(timer);
     }
 
     private void timeLog(String timer, Object... params) {
-        if (params == null || params.length == 0) {
-            console.timeLog(timer);
-        } else {
-            // I wish there was another way to pass the variable arguments to console.timeLog()
-            // But 'console.timeLog(timer, params)' does not work as expected :-(
-            Object[] p = adjustParams(params);
-            switch (params.length) {
-                // @formatter:off
-                case  1: console.timeLog(timer, p[0]); break;
-                case  2: console.timeLog(timer, p[0], p[1]); break;
-                case  3: console.timeLog(timer, p[0], p[1], p[2]); break;
-                case  4: console.timeLog(timer, p[0], p[1], p[2], p[3]); break;
-                case  5: console.timeLog(timer, p[0], p[1], p[2], p[3], p[4]); break;
-                case  6: console.timeLog(timer, p[0], p[1], p[2], p[3], p[4], p[5]); break;
-                case  7: console.timeLog(timer, p[0], p[1], p[2], p[3], p[4], p[5], p[6]); break;
-                case  8: console.timeLog(timer, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7]); break;
-                case  9: console.timeLog(timer, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8]); break;
-                case 10: console.timeLog(timer, p[0], p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8], p[9]); break;
-                default: console.timeLog(timer, asJsArray(p));
-                // @formatter:on
-            }
-        }
+        sink.timeLog(timer, params);
     }
 
     // ------------------------------------------------------ internal
 
     private String format(Level level, String message) {
-        String iso = new JsDate().toISOString(); // 2011-10-05T14:48:00.000Z
-        return iso.substring(11, 23) + " " + level.label + " [" + formattedCategory + "] " + message;
+        return sink.timestamp() + " " + level.label + " [" + formattedCategory + "] " + message;
     }
-
-    private Object[] adjustParams(Object[] params) {
-        Object[] p = new Object[params.length];
-        for (int i = 0; i < params.length; i++) {
-            if (jsNative(params[i])) {
-                p[i] = params[i];
-            } else {
-                try {
-                    p[i] = String.valueOf(params[i]);
-                } catch (Throwable t) {
-                    p[i] = "error calling String.valueOf() for parameter #" + i + ": " + t.getMessage();
-                }
-            }
-        }
-        return p;
-    }
-
-    private boolean jsNative(Object object) {
-        if (object == null || !Js.typeof(object).equals("object")) {
-            return true;
-        }
-        try {
-            String objectType = objectType(object);
-            return objectType != null && objectType.startsWith("[object ");
-        } catch (Throwable t) {
-            return false;
-        }
-    }
-
-    @JsMethod(namespace = JsPackage.GLOBAL, name = "Object.prototype.toString.call")
-    private static native String objectType(Object o);
 }
