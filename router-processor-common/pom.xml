@@ -34,7 +34,7 @@
 
     <properties>
         <version.auto.common>1.2.2</version.auto.common>
-        <version.javapoet>1.13.0</version.javapoet>
+        <version.javapoet>0.23.0</version.javapoet>
     </properties>
 
     <dependencies>
@@ -48,7 +48,7 @@
             <version>${version.auto.common}</version>
         </dependency>
         <dependency>
-            <groupId>com.squareup</groupId>
+            <groupId>com.palantir.javapoet</groupId>
             <artifactId>javapoet</artifactId>
             <version>${version.javapoet}</version>
         </dependency>
