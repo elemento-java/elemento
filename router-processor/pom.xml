@@ -86,6 +86,14 @@
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <configuration>
+                    <!-- Rebuild the jar on every run, otherwise shade re-shades its own output in non-clean builds -->
+                    <forceCreation>true</forceCreation>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-shade-plugin</artifactId>
                 <executions>
                     <execution>
@@ -103,7 +111,7 @@
                                     <exclude>com.google.jsinterop:*</exclude>
                                     <exclude>org.gwtproject.event:*</exclude>
                                     <exclude>org.gwtproject.safehtml:*</exclude>
-                                    <exclude>org.jspecify.annotations:*</exclude>
+                                    <exclude>org.jspecify:*</exclude>
                                     <exclude>org.junit.jupiter:*</exclude>
                                     <exclude>org.junit.platform:*</exclude>
                                     <exclude>org.opentest4j:*</exclude>
