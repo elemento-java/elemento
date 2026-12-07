@@ -17,7 +17,8 @@
 /**
  * Provides type-safe Java mappings for the JavaScript
  * <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl">Intl API</a>,
- * enabling locale-aware formatting of dates, times, numbers, lists, durations, and relative times.
+ * enabling locale-aware formatting of dates, times, numbers, lists, durations, and relative times, as well as plural rules
+ * and string comparison.
  *
  * <p>This package wraps the native JavaScript Intl functionality with a fluent, builder-based API and introduces
  * type-safe enums for configuration options, making internationalization in GWT applications more convenient and
@@ -43,6 +44,17 @@
  *
  *     <dt>{@link org.jboss.elemento.intl.RelativeTimeFormat}</dt>
  *     <dd>Format relative time values like "3 days ago" or "in 2 months" according to locale conventions.</dd>
+ * </dl>
+ *
+ * <h3>Plural Rules and Collation</h3>
+ * <dl>
+ *     <dt>{@link org.jboss.elemento.intl.PluralRules}</dt>
+ *     <dd>Select the locale-specific plural category ({@link org.jboss.elemento.intl.PluralCategory}) for a number, e.g.
+ *     to choose the right form in plural messages. Supports cardinal and ordinal rules.</dd>
+ *
+ *     <dt>{@link org.jboss.elemento.intl.Collator}</dt>
+ *     <dd>Compare and sort strings in a locale-aware way with configurable sensitivity for accents and case. Can be used as a
+ *     {@link java.util.Comparator} for lists and streams.</dd>
  * </dl>
  *
  * <h3>Locale Support</h3>
@@ -146,6 +158,32 @@
  *
  * rtf.format(-1, day);
  * // → "1 day ago"
+ * }
+ *
+ * <h3>Plural Rules</h3>
+ * {@snippet :
+ * import static org.jboss.elemento.intl.PluralRules.pluralRules;
+ * import static org.jboss.elemento.intl.PluralRulesOptions.pluralRulesOptions;
+ * import static org.jboss.elemento.intl.PluralType.ordinal;
+ *
+ * pluralRules("pl").select(3);
+ * // → "few"
+ *
+ * pluralRules("en", pluralRulesOptions().type(ordinal)).select(2);
+ * // → "two" (as in "2nd")
+ * }
+ *
+ * <h3>Collation</h3>
+ * {@snippet :
+ * import static org.jboss.elemento.intl.Collator.collator;
+ * import static org.jboss.elemento.intl.CollatorOptions.collatorOptions;
+ * import static org.jboss.elemento.intl.Sensitivity.base;
+ *
+ * names.sort(collator("de").comparator());
+ * // → "Anna", "Ärger", "Zoe"
+ *
+ * collator("de", collatorOptions().sensitivity(base)).compare("a", "ä");
+ * // → 0
  * }
  *
  * @see <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl">MDN Web Docs: Intl</a>

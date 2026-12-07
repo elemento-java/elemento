@@ -22,8 +22,8 @@
  *
  * Known warnings that cannot be fixed via externs (Closure Compiler limitations):
  *
- * - Intl.Locale vs string: Elemento's DateTimeFormat, ListFormat, NumberFormat, and
- *   RelativeTimeFormat accept Intl.Locale as the locale parameter (which browsers support),
+ * - Intl.Locale vs string: Elemento's Collator, DateTimeFormat, ListFormat, NumberFormat,
+ *   PluralRules, and RelativeTimeFormat accept Intl.Locale as the locale parameter (which browsers support),
  *   but Closure's built-in externs only declare string|Array<string>. Redeclaring the
  *   constructors causes JSC_DUP_VAR_DECLARATION / JSC_TYPE_REDEFINITION warnings that are
  *   worse than the original type mismatches. These warnings are harmless — Intl.Locale is
@@ -34,6 +34,30 @@
 // ------------------------------------------------------ record types
 // Used by elemento-intl as @JsType(isNative=true, namespace=GLOBAL) interfaces.
 // Closure needs to know these as structural types (plain JS objects).
+
+/** @record */
+function CollatorOptions() {}
+
+/** @type {string|undefined} */
+CollatorOptions.prototype.caseFirst;
+
+/** @type {string|undefined} */
+CollatorOptions.prototype.collation;
+
+/** @type {boolean|undefined} */
+CollatorOptions.prototype.ignorePunctuation;
+
+/** @type {string|undefined} */
+CollatorOptions.prototype.localeMatcher;
+
+/** @type {boolean|undefined} */
+CollatorOptions.prototype.numeric;
+
+/** @type {string|undefined} */
+CollatorOptions.prototype.sensitivity;
+
+/** @type {string|undefined} */
+CollatorOptions.prototype.usage;
 
 /** @record */
 function DateTimeFormatOptions() {}
@@ -318,6 +342,42 @@ NumberFormatOptions.prototype.unitDisplay;
 NumberFormatOptions.prototype.useGrouping;
 
 /** @record */
+function PluralRulesOptions() {}
+
+/** @type {string|undefined} */
+PluralRulesOptions.prototype.localeMatcher;
+
+/** @type {number|undefined} */
+PluralRulesOptions.prototype.maximumFractionDigits;
+
+/** @type {number|undefined} */
+PluralRulesOptions.prototype.maximumSignificantDigits;
+
+/** @type {number|undefined} */
+PluralRulesOptions.prototype.minimumFractionDigits;
+
+/** @type {number|undefined} */
+PluralRulesOptions.prototype.minimumIntegerDigits;
+
+/** @type {number|undefined} */
+PluralRulesOptions.prototype.minimumSignificantDigits;
+
+/** @type {number|undefined} */
+PluralRulesOptions.prototype.roundingIncrement;
+
+/** @type {string|undefined} */
+PluralRulesOptions.prototype.roundingMode;
+
+/** @type {string|undefined} */
+PluralRulesOptions.prototype.roundingPriority;
+
+/** @type {string|undefined} */
+PluralRulesOptions.prototype.trailingZeroDisplay;
+
+/** @type {string|undefined} */
+PluralRulesOptions.prototype.type;
+
+/** @record */
 function RelativeTimeFormatOptions() {}
 
 /** @type {string|undefined} */
@@ -331,6 +391,69 @@ RelativeTimeFormatOptions.prototype.numeric;
 
 /** @type {string|undefined} */
 RelativeTimeFormatOptions.prototype.style;
+
+/** @record */
+function ResolvedCollatorOptions() {}
+
+/** @type {string|undefined} */
+ResolvedCollatorOptions.prototype.locale;
+
+/** @type {string|undefined} */
+ResolvedCollatorOptions.prototype.usage;
+
+/** @type {string|undefined} */
+ResolvedCollatorOptions.prototype.sensitivity;
+
+/** @type {boolean|undefined} */
+ResolvedCollatorOptions.prototype.ignorePunctuation;
+
+/** @type {string|undefined} */
+ResolvedCollatorOptions.prototype.collation;
+
+/** @type {boolean|undefined} */
+ResolvedCollatorOptions.prototype.numeric;
+
+/** @type {string|undefined} */
+ResolvedCollatorOptions.prototype.caseFirst;
+
+/** @record */
+function ResolvedPluralRulesOptions() {}
+
+/** @type {string|undefined} */
+ResolvedPluralRulesOptions.prototype.locale;
+
+/** @type {Array<string>|undefined} */
+ResolvedPluralRulesOptions.prototype.pluralCategories;
+
+/** @type {string|undefined} */
+ResolvedPluralRulesOptions.prototype.type;
+
+/** @type {number|undefined} */
+ResolvedPluralRulesOptions.prototype.minimumIntegerDigits;
+
+/** @type {number|undefined} */
+ResolvedPluralRulesOptions.prototype.minimumFractionDigits;
+
+/** @type {number|undefined} */
+ResolvedPluralRulesOptions.prototype.maximumFractionDigits;
+
+/** @type {number|undefined} */
+ResolvedPluralRulesOptions.prototype.minimumSignificantDigits;
+
+/** @type {number|undefined} */
+ResolvedPluralRulesOptions.prototype.maximumSignificantDigits;
+
+/** @type {number|undefined} */
+ResolvedPluralRulesOptions.prototype.roundingIncrement;
+
+/** @type {string|undefined} */
+ResolvedPluralRulesOptions.prototype.roundingMode;
+
+/** @type {string|undefined} */
+ResolvedPluralRulesOptions.prototype.roundingPriority;
+
+/** @type {string|undefined} */
+ResolvedPluralRulesOptions.prototype.trailingZeroDisplay;
 
 /** @record */
 function SupportOptions() {}
@@ -372,3 +495,15 @@ Intl.DurationFormat.prototype.formatToParts = function(duration) {};
  */
 Intl.DurationFormat.prototype.resolvedOptions = function() {};
 
+
+
+// ------------------------------------------------------ Intl.PluralRules
+
+/**
+ * Not yet declared in Closure's built-in externs (ES2023).
+ * @param {number} start
+ * @param {number} end
+ * @return {string}
+ * @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules/selectRange
+ */
+Intl.PluralRules.prototype.selectRange = function(start, end) {};
