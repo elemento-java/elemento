@@ -19,7 +19,6 @@
 allowBuilds:
   esbuild: true
 minimumReleaseAgeExclude:
-  - "@patternfly-java/core@0.9.2"
   - "@voidzero-dev/vite-plus-core@8.4.0"
   - "@voidzero-dev/vite-plus-darwin-arm64@1.9.0"
   - "@voidzero-dev/vite-plus-darwin-x64@1.9.0"
