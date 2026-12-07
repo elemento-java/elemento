@@ -19,8 +19,8 @@ jobs:
           distribution: temurin
           cache: maven
           server-id: central-snapshots
-          server-username: CENTRAL_USERNAME
-          server-password: CENTRAL_PASSWORD
+          server-username-env-var: CENTRAL_USERNAME
+          server-password-env-var: CENTRAL_PASSWORD
       - run: $MVN deploy -DskipTests
         working-directory: bom
         env:
@@ -41,8 +41,8 @@ jobs:
           distribution: temurin
           cache: maven
           server-id: central-snapshots
-          server-username: CENTRAL_USERNAME
-          server-password: CENTRAL_PASSWORD
+          server-username-env-var: CENTRAL_USERNAME
+          server-password-env-var: CENTRAL_PASSWORD
       - run: $MVN deploy -DskipTests
         env:
           CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}

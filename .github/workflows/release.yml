@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 jobs:
   deploy-bom:
@@ -30,10 +28,10 @@ jobs:
           java-version: 25
           distribution: temurin
           server-id: central
-          server-username: CENTRAL_USERNAME
-          server-password: CENTRAL_PASSWORD
+          server-username-env-var: CENTRAL_USERNAME
+          server-password-env-var: CENTRAL_PASSWORD
           gpg-private-key: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
-          gpg-passphrase: MAVEN_GPG_PASSPHRASE
+          gpg-passphrase-env-var: MAVEN_GPG_PASSPHRASE
       - run: $MVN deploy -P release
         working-directory: bom
         env:
@@ -60,10 +58,10 @@ jobs:
           java-version: 25
           distribution: temurin
           server-id: central
-          server-username: CENTRAL_USERNAME
-          server-password: CENTRAL_PASSWORD
+          server-username-env-var: CENTRAL_USERNAME
+          server-password-env-var: CENTRAL_PASSWORD
           gpg-private-key: ${{ secrets.MAVEN_GPG_PRIVATE_KEY }}
-          gpg-passphrase: MAVEN_GPG_PASSPHRASE
+          gpg-passphrase-env-var: MAVEN_GPG_PASSPHRASE
       - run: $MVN deploy -P release
         env:
           CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
@@ -75,25 +73,22 @@ jobs:
     runs-on: ubuntu-latest
     needs: deploy-elemento
     steps:
+      - uses: actions/checkout@v7
       - name: Get Version
         id: get-version
-        uses: battila7/get-version-action@v2.3.0
-      - uses: actions/checkout@v7
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
       - name: Read Changelog
         id: read-changelog
         uses: mindsers/changelog-reader-action@v2
         with:
           path: ./CHANGELOG.md
-          version: ${{ steps.get-version.outputs.version-without-v }}
-      - uses: actions/create-release@v1
+          version: ${{ steps.get-version.outputs.version }}
+      - name: Create Release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tag_name: ${{ steps.get-version.outputs.version }}
-          release_name: Elemento ${{ steps.get-version.outputs.version-without-v }}
-          body: ${{ steps.read-changelog.outputs.changes }}
-          draft: false
-          prerelease: false
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.get-version.outputs.version }}
+          NOTES: ${{ steps.read-changelog.outputs.changes }}
+        run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "Elemento $VERSION" --notes "$NOTES"
 
   publish-apidocs:
     name: Build API Documentation
@@ -102,7 +97,8 @@ jobs:
     env:
       MVN: ./mvnw --show-version --batch-mode --no-transfer-progress
     steps:
-      - uses: ts-graphviz/setup-graphviz@v2
+      - name: Install Graphviz
+        run: sudo apt-get update && sudo apt-get install -y graphviz
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
         with:
@@ -152,12 +148,3 @@ jobs:
           zip -rq /tmp/samples.zip .
           gh release upload "${{ github.ref_name }}" /tmp/samples.zip --clobber
 
-  deploy-docs:
-    name: Deploy Documentation
-    runs-on: ubuntu-latest
-    needs: [publish-apidocs, publish-samples]
-    steps:
-      - name: Trigger site deployment on main
-        env:
-          GH_TOKEN: ${{ secrets.RELEASE_PAT }}
-        run: gh workflow run deploy.yml --repo elemento-java/elemento-java.github.io --ref main
