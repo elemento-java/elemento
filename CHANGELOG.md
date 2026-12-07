@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- Replace the deprecated Square JavaPoet with [Palantir's JavaPoet](https://github.com/palantir/javapoet) 0.23.0 in the router annotation processors ([#424](https://github.com/elemento-java/elemento/issues/424))
+
 ### Fixed
 
 - Make `Logger` usable on the JVM (e.g., in unit tests of shared code). On the JVM, log output goes to `System.out` / `System.err` instead of `console`, while the browser code path is unchanged ([#423](https://github.com/elemento-java/elemento/issues/423))

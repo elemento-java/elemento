@@ -15,8 +15,8 @@
  */
 package org.jboss.elemento.router.processor;
 
-import com.squareup.javapoet.ClassName;
-import com.squareup.javapoet.MethodSpec;
+import com.palantir.javapoet.ClassName;
+import com.palantir.javapoet.MethodSpec;
 
 import static javax.lang.model.element.Modifier.PUBLIC;
 
