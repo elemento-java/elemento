@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.7.1] - 2026-12-07
+
 ### Changed
 
 - Replace the deprecated Square JavaPoet with [Palantir's JavaPoet](https://github.com/palantir/javapoet) 0.23.0 in the router annotation processors ([#424](https://github.com/elemento-java/elemento/issues/424))
@@ -1551,7 +1553,8 @@ Switch to Apache2 license
 - for dependency upgrades
 -->
 
-[Unreleased]: https://github.com/elemento-java/elemento/compare/v2.7.0...HEAD
+[Unreleased]: https://github.com/elemento-java/elemento/compare/v2.7.1...HEAD
+[2.7.1]: https://github.com/elemento-java/elemento/compare/v2.7.0...v2.7.1
 [2.7.0]: https://github.com/elemento-java/elemento/compare/v2.6.1...v2.7.0
 [2.6.1]: https://github.com/elemento-java/elemento/compare/v2.6.0...v2.6.1
 [2.6.0]: https://github.com/elemento-java/elemento/compare/v2.5.14...v2.6.0
