@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Add `PluralRules` and `Collator` to `elemento-intl` as mappings for `Intl.PluralRules` and `Intl.Collator`, including typed options and resolved options, a `PluralCategory` enum, and a `Comparator<String>` adapter for `Collator` ([#421](https://github.com/elemento-java/elemento/issues/421))
+
 ## [2.6.1] - 2026-12-03
 
 ### Changed
