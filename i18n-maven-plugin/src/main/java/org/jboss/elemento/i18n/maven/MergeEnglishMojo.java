@@ -19,6 +19,7 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Set;
 import java.util.SortedMap;
 
 import org.apache.maven.plugin.MojoExecutionException;
@@ -29,13 +30,16 @@ import org.apache.maven.plugins.annotations.ResolutionScope;
 
 /**
  * Merges the English texts of all message bundles (the fragments of the project and its compile dependencies) into
- * {@code en.json}, the catalog translators start from.
+ * the catalogs translators start from: the flat {@code en.json}, and {@code en.arb} with the descriptions for
+ * translators and the placeholders of each message.
  */
 @Mojo(name = "merge-english", defaultPhase = LifecyclePhase.PROCESS_CLASSES,
         requiresDependencyResolution = ResolutionScope.COMPILE, threadSafe = true)
 public class MergeEnglishMojo extends AbstractI18nMojo {
 
-    /** The directory of the English catalog {@code en.json}. */
+    private static final String ENGLISH = "en";
+
+    /** The directory of the English catalogs {@code en.json} and {@code en.arb}. */
     @Parameter(defaultValue = "${project.build.directory}/i18n", required = true)
     File outputDirectory;
 
@@ -45,12 +49,16 @@ public class MergeEnglishMojo extends AbstractI18nMojo {
 
     @Override
     void run() throws IOException, MojoExecutionException {
-        SortedMap<String, String> english = Fragments.load(classpath()).english(namespaces(namespaces));
+        Fragments fragments = Fragments.load(classpath());
+        Set<String> included = namespaces(namespaces);
+        SortedMap<String, String> english = fragments.english(included);
         if (english.isEmpty()) {
             getLog().warn("No messages found. Is elemento-i18n-processor configured as annotation processor?");
         }
-        Path file = outputDirectory.toPath().resolve("en.json");
-        CatalogWriter.write(english, file);
-        getLog().info("Wrote " + english.size() + " English messages to " + file);
+        Path output = outputDirectory.toPath();
+        CatalogWriter.write(english, output.resolve(ENGLISH + ".json"));
+        CatalogWriter.writeArb(ENGLISH, fragments.messages(included), output.resolve(ENGLISH + ".arb"));
+        getLog().info("Wrote " + english.size() + " English messages to " + output.resolve(ENGLISH + ".json")
+                + " and " + output.resolve(ENGLISH + ".arb"));
     }
 }

@@ -29,10 +29,11 @@ import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.plugins.annotations.ResolutionScope;
 
 /**
- * Merges the catalogs of catalog artifacts ({@code META-INF/elemento-i18n/catalogs/<locale>.json} on the compile
- * classpath) and the application's catalogs ({@code <catalogDirectory>/<locale>.json}) into one
- * {@code <locale>.json} per locale. The application's catalog always wins. Two catalog artifacts that translate a key
- * differently fail the build, unless the application defines the key.
+ * Merges the catalogs of catalog artifacts ({@code META-INF/elemento-i18n/catalogs/<locale>.json} or
+ * {@code <locale>.arb} on the compile classpath) and the application's catalogs
+ * ({@code <catalogDirectory>/<locale>.json} or {@code <locale>.arb}) into one flat {@code <locale>.json} per locale.
+ * The application's catalog always wins. Two catalog artifacts that translate a key differently fail the build, unless
+ * the application defines the key.
  */
 @Mojo(name = "merge-catalogs", defaultPhase = LifecyclePhase.PROCESS_CLASSES,
         requiresDependencyResolution = ResolutionScope.COMPILE, threadSafe = true)

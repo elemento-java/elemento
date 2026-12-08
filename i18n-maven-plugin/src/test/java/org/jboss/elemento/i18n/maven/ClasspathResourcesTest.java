@@ -70,6 +70,20 @@ class ClasspathResourcesTest {
     }
 
     @Test
+    void findsOnlyTheGivenExtensions(@TempDir Path temp) throws IOException {
+        Path classes = directory(temp.resolve("classes"), Map.of(DIR + "/de.json", "{}", DIR + "/fr.arb", "{}",
+                DIR + "/it.ARB", "{}", DIR + "/es.txt", ""));
+
+        List<JsonResource> json = ClasspathResources.find(List.of(classes), DIR);
+        List<JsonResource> catalogs = ClasspathResources.find(List.of(classes), DIR, ClasspathResources.CATALOG_EXTENSIONS);
+
+        assertEquals(List.of("de.json"), json.stream().map(JsonResource::name).toList());
+        assertEquals(List.of("de.json", "fr.arb", "it.ARB"), catalogs.stream().map(JsonResource::name).toList());
+        assertEquals(List.of("de", "fr", "it"), catalogs.stream().map(JsonResource::baseName).toList());
+        assertEquals(List.of(false, true, true), catalogs.stream().map(JsonResource::isArb).toList());
+    }
+
+    @Test
     void skipsMissingRoots(@TempDir Path temp) throws IOException {
         assertTrue(ClasspathResources.find(List.of(temp.resolve("missing"), temp.resolve("missing.jar")), DIR).isEmpty());
         assertTrue(ClasspathResources.find(List.of(temp), DIR).isEmpty());

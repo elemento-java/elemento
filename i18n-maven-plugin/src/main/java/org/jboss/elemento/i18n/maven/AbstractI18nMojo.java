@@ -76,10 +76,7 @@ abstract class AbstractI18nMojo extends AbstractMojo {
 
     /** @return the application's catalogs, with sources relative to the project directory for readable messages */
     final List<CatalogFile> applicationCatalogs(Path catalogDirectory) throws IOException {
-        return CatalogFiles.fromDirectory(catalogDirectory).stream()
-                .map(file -> new CatalogFile(relative(Path.of(file.source())).toString(), file.locale(), file.messages(),
-                        file.nonStringKeys()))
-                .toList();
+        return CatalogFiles.fromDirectory(catalogDirectory, source -> relative(Path.of(source)).toString());
     }
 
     /** @return the path relative to the project directory, if it's inside */

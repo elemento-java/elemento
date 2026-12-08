@@ -72,7 +72,8 @@ public final class CatalogMerger {
                         overrides.add(app.source() + " overrides '" + key + "' of " + String.join(", ", overridden));
                     }
                 } else if (texts.size() > 1) {
-                    conflicts.add(conflict(locale, key, texts, catalogDirectory));
+                    String catalog = app != null ? app.source() : catalogDirectory.resolve(locale + ".json").toString();
+                    conflicts.add(conflict(locale, key, texts, catalog));
                 } else {
                     merged.put(key, texts.keySet().iterator().next());
                 }
@@ -102,13 +103,14 @@ public final class CatalogMerger {
         return candidates;
     }
 
-    private static String conflict(String locale, String key, Map<String, List<String>> texts, Path catalogDirectory) {
+    /** @param catalog the application's catalog for the locale, where the key should be defined */
+    private static String conflict(String locale, String key, Map<String, List<String>> texts, String catalog) {
         StringBuilder message = new StringBuilder("Conflicting translations of '").append(key)
                 .append("' for locale '").append(locale).append("':");
         texts.forEach((text, sources) -> sources.forEach(source -> message.append("\n    \"").append(text)
                 .append("\" in ").append(source)));
         return message.append("\n  Define '").append(key).append("' in ")
-                .append(catalogDirectory.resolve(locale + ".json")).append(" to choose the translation.").toString();
+                .append(catalog).append(" to choose the translation.").toString();
     }
 
     private static void warnNonStrings(CatalogFile file, List<String> warnings) {

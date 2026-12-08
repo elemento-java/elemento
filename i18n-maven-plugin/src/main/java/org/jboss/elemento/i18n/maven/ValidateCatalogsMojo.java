@@ -34,7 +34,7 @@ import org.apache.maven.plugins.annotations.ResolutionScope;
         requiresDependencyResolution = ResolutionScope.COMPILE, threadSafe = true)
 public class ValidateCatalogsMojo extends AbstractI18nMojo {
 
-    /** The directory of the catalogs to validate. */
+    /** The directory of the catalogs to validate ({@code <locale>.json} or {@code <locale>.arb}). */
     @Parameter(defaultValue = "${project.basedir}/src/main/i18n", required = true)
     File catalogDirectory;
 
