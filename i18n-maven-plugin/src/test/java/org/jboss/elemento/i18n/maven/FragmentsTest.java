@@ -41,15 +41,15 @@ class FragmentsTest {
         Path classes = directory(temp.resolve("classes"), Map.of(DIR + "app.AppMessages.json",
                 fragment("app", "AppMessages", message("app.AppMessages.title", "Title"),
                         message("app.AppMessages.items", "{count} items", "count"))));
-        Path library = jar(temp.resolve("pfj.jar"), Map.of(DIR + "pfj.Table.json",
-                fragment("pfj", "Table", message("pfj.Table.empty", "No results"))));
+        Path library = jar(temp.resolve("widgets.jar"), Map.of(DIR + "widgets.Table.json",
+                fragment("widgets", "Table", message("widgets.Table.empty", "No results"))));
 
         Fragments fragments = Fragments.load(List.of(classes, library));
 
-        assertEquals(List.of("app.AppMessages.items", "app.AppMessages.title", "pfj.Table.empty"),
+        assertEquals(List.of("app.AppMessages.items", "app.AppMessages.title", "widgets.Table.empty"),
                 List.copyOf(fragments.messages().keySet()));
         assertEquals(List.of("count"), fragments.messages().get("app.AppMessages.items").arguments());
-        assertEquals(Map.of("pfj.Table.empty", "No results"), fragments.english(Set.of("pfj")));
+        assertEquals(Map.of("widgets.Table.empty", "No results"), fragments.english(Set.of("widgets")));
         assertEquals(3, fragments.english(Set.of()).size());
     }
 
@@ -76,6 +76,6 @@ class FragmentsTest {
 
     @Test
     void extractsTheNamespaceOfAKey() {
-        assertEquals("pfj", Fragments.namespace("pfj.Table.empty"));
+        assertEquals("widgets", Fragments.namespace("widgets.Table.empty"));
     }
 }

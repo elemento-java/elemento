@@ -65,10 +65,10 @@ class CatalogTest {
     void mergesSeveralTranslationsForTheSameLocale() {
         Catalog.install("de", List.of(
                 new Translations("de", Map.of("app.Messages.save", "Speichern")),
-                new Translations("de", Map.of("pfj.PfMessages.close", "Schließen"))));
+                new Translations("de", Map.of("widgets.TableMessages.close", "Schließen"))));
 
         assertEquals("Speichern", Catalog.format("app.Messages.save", "Save", Map.of()));
-        assertEquals("Schließen", Catalog.format("pfj.PfMessages.close", "Close", Map.of()));
+        assertEquals("Schließen", Catalog.format("widgets.TableMessages.close", "Close", Map.of()));
     }
 
     @Test

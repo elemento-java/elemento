@@ -34,7 +34,7 @@ public @interface MessageBundle {
 
     /**
      * The namespace of all keys in this bundle. Required. Must match {@code [a-z][a-z0-9]*}, e.g. {@code "app"} or
-     * {@code "pfj"}. Libraries must choose a namespace that is unique to them.
+     * {@code "widgets"}. Libraries must choose a namespace that is unique to them.
      */
     String namespace();
 }

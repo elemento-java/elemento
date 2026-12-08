@@ -32,12 +32,12 @@ class CatalogMergerTest {
     @Test
     void mergesArtifactsAndApplication() {
         MergeResult result = CatalogMerger.merge(
-                List.of(catalog("pfj-de.jar", "de", Map.of("pfj.Table.empty", "Keine Ergebnisse")),
-                        catalog("pfj-fr.jar", "fr", Map.of("pfj.Table.empty", "Aucun résultat"))),
+                List.of(catalog("widgets-de.jar", "de", Map.of("widgets.Table.empty", "Keine Ergebnisse")),
+                        catalog("widgets-fr.jar", "fr", Map.of("widgets.Table.empty", "Aucun résultat"))),
                 List.of(catalog("de.json", "de", Map.of("app.Messages.title", "Titel"))), CATALOGS);
 
-        assertEquals(Map.of("de", Map.of("pfj.Table.empty", "Keine Ergebnisse", "app.Messages.title", "Titel"),
-                "fr", Map.of("pfj.Table.empty", "Aucun résultat")), result.catalogs());
+        assertEquals(Map.of("de", Map.of("widgets.Table.empty", "Keine Ergebnisse", "app.Messages.title", "Titel"),
+                "fr", Map.of("widgets.Table.empty", "Aucun résultat")), result.catalogs());
         assertTrue(result.conflicts().isEmpty());
         assertTrue(result.overrides().isEmpty());
     }
@@ -45,60 +45,60 @@ class CatalogMergerTest {
     @Test
     void applicationOverridesArtifacts() {
         MergeResult result = CatalogMerger.merge(
-                List.of(catalog("pfj-de.jar", "de", Map.of("pfj.Table.empty", "Keine Ergebnisse"))),
-                List.of(catalog("de.json", "de", Map.of("pfj.Table.empty", "Nichts gefunden"))), CATALOGS);
+                List.of(catalog("widgets-de.jar", "de", Map.of("widgets.Table.empty", "Keine Ergebnisse"))),
+                List.of(catalog("de.json", "de", Map.of("widgets.Table.empty", "Nichts gefunden"))), CATALOGS);
 
-        assertEquals(Map.of("pfj.Table.empty", "Nichts gefunden"), result.catalogs().get("de"));
-        assertEquals(List.of("de.json overrides 'pfj.Table.empty' of pfj-de.jar"), result.overrides());
+        assertEquals(Map.of("widgets.Table.empty", "Nichts gefunden"), result.catalogs().get("de"));
+        assertEquals(List.of("de.json overrides 'widgets.Table.empty' of widgets-de.jar"), result.overrides());
     }
 
     @Test
     void identicalTextsOfTheApplicationAreNoOverride() {
         MergeResult result = CatalogMerger.merge(
-                List.of(catalog("pfj-de.jar", "de", Map.of("pfj.Table.empty", "Keine Ergebnisse"))),
-                List.of(catalog("de.json", "de", Map.of("pfj.Table.empty", "Keine Ergebnisse"))), CATALOGS);
+                List.of(catalog("widgets-de.jar", "de", Map.of("widgets.Table.empty", "Keine Ergebnisse"))),
+                List.of(catalog("de.json", "de", Map.of("widgets.Table.empty", "Keine Ergebnisse"))), CATALOGS);
 
         assertTrue(result.overrides().isEmpty());
-        assertEquals(Map.of("pfj.Table.empty", "Keine Ergebnisse"), result.catalogs().get("de"));
+        assertEquals(Map.of("widgets.Table.empty", "Keine Ergebnisse"), result.catalogs().get("de"));
     }
 
     @Test
     void differentTranslationsOfTwoArtifactsAreAConflict() {
         MergeResult result = CatalogMerger.merge(
-                List.of(catalog("pfj-de.jar", "de", Map.of("pfj.Table.empty", "Keine Ergebnisse")),
-                        catalog("acme-de.jar", "de", Map.of("pfj.Table.empty", "Nichts gefunden"))),
+                List.of(catalog("widgets-de.jar", "de", Map.of("widgets.Table.empty", "Keine Ergebnisse")),
+                        catalog("acme-de.jar", "de", Map.of("widgets.Table.empty", "Nichts gefunden"))),
                 List.of(), CATALOGS);
 
         assertEquals(1, result.conflicts().size());
         String conflict = result.conflicts().get(0);
-        assertTrue(conflict.contains("Conflicting translations of 'pfj.Table.empty' for locale 'de'"), conflict);
-        assertTrue(conflict.contains("\"Keine Ergebnisse\" in pfj-de.jar"), conflict);
+        assertTrue(conflict.contains("Conflicting translations of 'widgets.Table.empty' for locale 'de'"), conflict);
+        assertTrue(conflict.contains("\"Keine Ergebnisse\" in widgets-de.jar"), conflict);
         assertTrue(conflict.contains("\"Nichts gefunden\" in acme-de.jar"), conflict);
-        assertTrue(conflict.contains("Define 'pfj.Table.empty' in " + CATALOGS.resolve("de.json")), conflict);
+        assertTrue(conflict.contains("Define 'widgets.Table.empty' in " + CATALOGS.resolve("de.json")), conflict);
         assertTrue(result.catalogs().get("de").isEmpty());
     }
 
     @Test
     void identicalTranslationsAreNoConflict() {
         MergeResult result = CatalogMerger.merge(
-                List.of(catalog("pfj-de.jar", "de", Map.of("pfj.Table.empty", "Keine Ergebnisse")),
-                        catalog("acme-de.jar", "de", Map.of("pfj.Table.empty", "Keine Ergebnisse"))),
+                List.of(catalog("widgets-de.jar", "de", Map.of("widgets.Table.empty", "Keine Ergebnisse")),
+                        catalog("acme-de.jar", "de", Map.of("widgets.Table.empty", "Keine Ergebnisse"))),
                 List.of(), CATALOGS);
 
         assertTrue(result.conflicts().isEmpty());
-        assertEquals(Map.of("pfj.Table.empty", "Keine Ergebnisse"), result.catalogs().get("de"));
+        assertEquals(Map.of("widgets.Table.empty", "Keine Ergebnisse"), result.catalogs().get("de"));
     }
 
     @Test
     void applicationResolvesConflicts() {
         MergeResult result = CatalogMerger.merge(
-                List.of(catalog("pfj-de.jar", "de", Map.of("pfj.Table.empty", "Keine Ergebnisse")),
-                        catalog("acme-de.jar", "de", Map.of("pfj.Table.empty", "Nichts gefunden"))),
-                List.of(catalog("de.json", "de", Map.of("pfj.Table.empty", "Leer"))), CATALOGS);
+                List.of(catalog("widgets-de.jar", "de", Map.of("widgets.Table.empty", "Keine Ergebnisse")),
+                        catalog("acme-de.jar", "de", Map.of("widgets.Table.empty", "Nichts gefunden"))),
+                List.of(catalog("de.json", "de", Map.of("widgets.Table.empty", "Leer"))), CATALOGS);
 
         assertTrue(result.conflicts().isEmpty());
-        assertEquals(Map.of("pfj.Table.empty", "Leer"), result.catalogs().get("de"));
-        assertEquals(List.of("de.json overrides 'pfj.Table.empty' of pfj-de.jar, acme-de.jar"), result.overrides());
+        assertEquals(Map.of("widgets.Table.empty", "Leer"), result.catalogs().get("de"));
+        assertEquals(List.of("de.json overrides 'widgets.Table.empty' of widgets-de.jar, acme-de.jar"), result.overrides());
     }
 
     @Test

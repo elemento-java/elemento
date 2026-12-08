@@ -85,14 +85,14 @@ class CatalogFilesTest {
 
     @Test
     void readsCatalogArtifacts(@TempDir Path temp) throws IOException {
-        Path jar = jar(temp.resolve("pfj-de.jar"), Map.of("META-INF/elemento-i18n/catalogs/de.json",
-                "{\"pfj.Table.empty\": \"Keine Ergebnisse\"}", "META-INF/elemento-i18n/pfj.Table.json", "{}"));
+        Path jar = jar(temp.resolve("widgets-de.jar"), Map.of("META-INF/elemento-i18n/catalogs/de.json",
+                "{\"widgets.Table.empty\": \"Keine Ergebnisse\"}", "META-INF/elemento-i18n/widgets.Table.json", "{}"));
 
         List<CatalogFile> catalogs = CatalogFiles.fromArtifacts(List.of(jar));
 
         assertEquals(1, catalogs.size());
-        assertEquals(Map.of("pfj.Table.empty", "Keine Ergebnisse"), catalogs.get(0).messages());
-        assertTrue(catalogs.get(0).source().endsWith("pfj-de.jar!/META-INF/elemento-i18n/catalogs/de.json"));
+        assertEquals(Map.of("widgets.Table.empty", "Keine Ergebnisse"), catalogs.get(0).messages());
+        assertTrue(catalogs.get(0).source().endsWith("widgets-de.jar!/META-INF/elemento-i18n/catalogs/de.json"));
     }
 
     @Test
