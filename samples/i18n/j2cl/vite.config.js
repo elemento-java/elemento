@@ -31,7 +31,10 @@ function serveApplication() {
                     for (const dir of serveDirs) {
                         const filePath = resolve(dir, path);
                         if (existsSync(filePath)) {
-                            res.setHeader("Content-Type", path.endsWith(".json") ? "application/json" : "application/javascript");
+                            res.setHeader(
+                                "Content-Type",
+                                path.endsWith(".json") ? "application/json" : "application/javascript",
+                            );
                             createReadStream(filePath).pipe(res);
                             return;
                         }
