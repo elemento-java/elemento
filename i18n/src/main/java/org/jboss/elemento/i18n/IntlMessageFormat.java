@@ -20,10 +20,8 @@ import jsinterop.annotations.JsType;
 import jsinterop.base.JsPropertyMap;
 
 /** Native binding for the global {@code IntlMessageFormat} (<a href="https://formatjs.github.io/docs/intl-messageformat">intl-messageformat</a>). */
-@JsType(isNative = true, namespace = JsPackage.GLOBAL, name = IntlMessageFormat.GLOBAL_NAME)
+@JsType(isNative = true, namespace = JsPackage.GLOBAL, name = JsFormatter.INTL_MESSAGE_FORMAT)
 class IntlMessageFormat {
-
-    static final String GLOBAL_NAME = "IntlMessageFormat";
 
     IntlMessageFormat(String message, String locales, JsPropertyMap<Object> formats, JsPropertyMap<Object> options) {
     }

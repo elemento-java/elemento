@@ -49,6 +49,7 @@ import static java.util.Objects.requireNonNull;
 public final class Catalog {
 
     private static final Logger logger = Logger.getLogger(Catalog.class.getName());
+    @GwtIncompatible
     private static final Formatter MISSING_ICU4J = (pattern, locale, args) -> {
         throw new IllegalStateException(IcuFormatter.MISSING_ICU4J);
     };

@@ -41,6 +41,8 @@ import static java.util.Objects.requireNonNull;
  */
 public final class Sanitizer {
 
+    /** The name of the global DOMPurify object. Not in {@link DOMPurify}: native types can't have initialized fields. */
+    static final String DOMPURIFY = "DOMPurify";
     static final String MISSING_DOMPURIFY = "DOMPurify is not available. "
             + "Import '@elemento-java/safehtml' (or set window.DOMPurify) before using Sanitizer.";
 
@@ -86,7 +88,7 @@ public final class Sanitizer {
     }
 
     private static String purify(String html, SanitizerConfig config) {
-        if (!Js.global().has(DOMPurify.GLOBAL_NAME)) {
+        if (!Js.global().has(DOMPURIFY)) {
             throw new IllegalStateException(MISSING_DOMPURIFY);
         }
         return config == null ? DOMPurify.sanitize(html) : DOMPurify.sanitize(html, DOMPurifyOptions.of(config));

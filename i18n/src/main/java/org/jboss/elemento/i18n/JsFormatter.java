@@ -29,6 +29,8 @@ import jsinterop.base.JsPropertyMap;
  */
 final class JsFormatter implements Formatter {
 
+    /** The name of the global. Not in {@link IntlMessageFormat}: native types can't have initialized fields. */
+    static final String INTL_MESSAGE_FORMAT = "IntlMessageFormat";
     static final String MISSING_INTL_MESSAGE_FORMAT = "IntlMessageFormat is not available. "
             + "Import '@elemento-java/i18n' (or set window.IntlMessageFormat) before formatting messages.";
     private static final char CACHE_KEY_SEPARATOR = '\u0000';
@@ -37,7 +39,7 @@ final class JsFormatter implements Formatter {
 
     @Override
     public String format(String pattern, String locale, Map<String, Object> args) {
-        if (!Js.global().has(IntlMessageFormat.GLOBAL_NAME)) {
+        if (!Js.global().has(INTL_MESSAGE_FORMAT)) {
             throw new IllegalStateException(MISSING_INTL_MESSAGE_FORMAT);
         }
         String cacheKey = locale + CACHE_KEY_SEPARATOR + pattern;
