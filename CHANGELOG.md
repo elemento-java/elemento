@@ -9,6 +9,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Add `DefaultLocale` to `elemento-intl`: the locale used by the factory methods that take no locale (e.g. `NumberFormat.numberFormat()`). Without a default locale, nothing changes and the browser's default applies; an explicit locale always wins. Language tags are validated and canonicalized when set. `Locale` gets `toString_()`, which returns the full language tag ([#433](https://github.com/elemento-java/elemento/issues/433))
 - Add `elemento-safehtml`, which sanitizes untrusted HTML with [DOMPurify](https://github.com/cure53/DOMPurify) and returns `SafeHtml`. Callers define their own allow-list with the immutable `SanitizerConfig`. DOMPurify is an npm peer dependency, set up by the new npm package `@elemento-java/safehtml` ([#428](https://github.com/elemento-java/elemento/issues/428))
 
 ## [2.7.1] - 2026-12-07

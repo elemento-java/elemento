@@ -23,7 +23,6 @@ import jsinterop.base.JsArrayLike;
 import jsinterop.base.JsPropertyMap;
 
 import static jsinterop.annotations.JsPackage.GLOBAL;
-import static jsinterop.base.Js.undefined;
 import static org.jboss.elemento.intl.DurationFormatOptions.durationFormatOptions;
 
 /**
@@ -43,7 +42,7 @@ public class DurationFormat {
 
     @JsOverlay
     public static DurationFormat durationFormat() {
-        return new DurationFormat(undefined(), durationFormatOptions());
+        return new DurationFormat(DefaultLocale.localeArgument(), durationFormatOptions());
     }
 
     @JsOverlay
@@ -68,7 +67,7 @@ public class DurationFormat {
 
     @JsOverlay
     public static DurationFormat durationFormat(DurationFormatOptions options) {
-        return new DurationFormat(undefined(), options);
+        return new DurationFormat(DefaultLocale.localeArgument(), options);
     }
 
     @JsOverlay

@@ -23,7 +23,6 @@ import jsinterop.base.JsArrayLike;
 import jsinterop.base.JsPropertyMap;
 
 import static jsinterop.annotations.JsPackage.GLOBAL;
-import static jsinterop.base.Js.undefined;
 import static org.jboss.elemento.intl.NumberFormatOptions.numberFormatOptions;
 
 /**
@@ -43,7 +42,7 @@ public class NumberFormat {
 
     @JsOverlay
     public static NumberFormat numberFormat() {
-        return new NumberFormat(undefined(), numberFormatOptions());
+        return new NumberFormat(DefaultLocale.localeArgument(), numberFormatOptions());
     }
 
     @JsOverlay
@@ -68,7 +67,7 @@ public class NumberFormat {
 
     @JsOverlay
     public static NumberFormat numberFormat(NumberFormatOptions options) {
-        return new NumberFormat(undefined(), options);
+        return new NumberFormat(DefaultLocale.localeArgument(), options);
     }
 
     @JsOverlay
