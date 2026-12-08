@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Add `DefaultLocale` to `elemento-intl`: the locale used by the factory methods that take no locale (e.g. `NumberFormat.numberFormat()`). Without a default locale, nothing changes and the browser's default applies; an explicit locale always wins. Language tags are validated and canonicalized when set. `Locale` gets `toString_()`, which returns the full language tag ([#433](https://github.com/elemento-java/elemento/issues/433))
+
 ## [2.7.1] - 2026-12-07
 
 ### Changed

@@ -24,7 +24,6 @@ import jsinterop.base.JsArrayLike;
 import jsinterop.base.JsPropertyMap;
 
 import static jsinterop.annotations.JsPackage.GLOBAL;
-import static jsinterop.base.Js.undefined;
 
 /**
  * Mapping for <a
@@ -43,7 +42,7 @@ public class DateTimeFormat {
 
     @JsOverlay
     public static DateTimeFormat dateTimeFormat() {
-        return new DateTimeFormat(undefined(), DateTimeFormatOptions.dateTimeFormatOptions());
+        return new DateTimeFormat(DefaultLocale.localeArgument(), DateTimeFormatOptions.dateTimeFormatOptions());
     }
 
     @JsOverlay
@@ -68,7 +67,7 @@ public class DateTimeFormat {
 
     @JsOverlay
     public static DateTimeFormat dateTimeFormat(DateTimeFormatOptions options) {
-        return new DateTimeFormat(undefined(), options);
+        return new DateTimeFormat(DefaultLocale.localeArgument(), options);
     }
 
     @JsOverlay

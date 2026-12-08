@@ -23,7 +23,6 @@ import jsinterop.base.JsArrayLike;
 import jsinterop.base.JsPropertyMap;
 
 import static jsinterop.annotations.JsPackage.GLOBAL;
-import static jsinterop.base.Js.undefined;
 import static org.jboss.elemento.intl.ListFormatOptions.listFormatOptions;
 
 /**
@@ -43,7 +42,7 @@ public class ListFormat {
 
     @JsOverlay
     public static ListFormat listFormat() {
-        return new ListFormat(undefined(), listFormatOptions());
+        return new ListFormat(DefaultLocale.localeArgument(), listFormatOptions());
     }
 
     @JsOverlay
@@ -68,7 +67,7 @@ public class ListFormat {
 
     @JsOverlay
     public static ListFormat listFormat(ListFormatOptions options) {
-        return new ListFormat(undefined(), options);
+        return new ListFormat(DefaultLocale.localeArgument(), options);
     }
 
     @JsOverlay

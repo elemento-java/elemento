@@ -24,7 +24,6 @@ import jsinterop.annotations.JsType;
 import jsinterop.base.JsArrayLike;
 
 import static jsinterop.annotations.JsPackage.GLOBAL;
-import static jsinterop.base.Js.undefined;
 import static org.jboss.elemento.intl.CollatorOptions.collatorOptions;
 
 /**
@@ -44,7 +43,7 @@ public class Collator {
 
     @JsOverlay
     public static Collator collator() {
-        return new Collator(undefined(), collatorOptions());
+        return new Collator(DefaultLocale.localeArgument(), collatorOptions());
     }
 
     @JsOverlay
@@ -69,7 +68,7 @@ public class Collator {
 
     @JsOverlay
     public static Collator collator(CollatorOptions options) {
-        return new Collator(undefined(), options);
+        return new Collator(DefaultLocale.localeArgument(), options);
     }
 
     @JsOverlay
