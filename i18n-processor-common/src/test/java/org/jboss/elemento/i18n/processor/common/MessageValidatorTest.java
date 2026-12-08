@@ -47,6 +47,33 @@ class MessageValidatorTest {
         assertEquals(emptyList(), MessageValidator.validate("{n, number} {d, date, short} {t, time}", of("n", "d", "t")));
     }
 
+    // ------------------------------------------------------ warnings
+
+    @Test
+    void warnsAboutDateAndTimeArgumentsWithoutStyle() {
+        assertEquals(List.of(
+                "Argument 'd' has no date style, so the browser and the JVM format it differently. "
+                        + "Use {d, date, short}, {d, date, medium} or {d, date, long}.",
+                "Argument 't' has no time style, so the browser and the JVM format it differently. "
+                        + "Use {t, time, short}, {t, time, medium} or {t, time, long}."),
+                MessageValidator.warnings("{d, date} at {t, time}"));
+    }
+
+    @Test
+    void warnsAboutNestedDateArgumentsWithoutStyle() {
+        assertEquals(1, MessageValidator.warnings("{n, plural, one {on {d, date}} other {{d, date, short}}}").size());
+    }
+
+    @Test
+    void acceptsDateAndTimeArgumentsWithStyle() {
+        assertEquals(emptyList(), MessageValidator.warnings("{d, date, medium} {t, time, short} {n, number} {s}"));
+    }
+
+    @Test
+    void hasNoWarningsForBrokenMessages() {
+        assertEquals(emptyList(), MessageValidator.warnings("{d, date"));
+    }
+
     @Test
     void acceptsSelectAndSelectOrdinal() {
         assertEquals(emptyList(), MessageValidator.validate(

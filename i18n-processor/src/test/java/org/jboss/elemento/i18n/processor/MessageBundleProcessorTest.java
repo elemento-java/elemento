@@ -226,6 +226,18 @@ class MessageBundleProcessorTest {
     }
 
     @Test
+    void warnsAboutDateArgumentsWithoutStyle() {
+        Compilation compilation = compile(bundle("""
+                    /** Last login. */
+                    @Message("Last login: {when, date}")
+                    String lastLogin(long when);
+                """));
+
+        assertThat(compilation).succeeded();
+        assertThat(compilation).hadWarningContaining("app.TestMessages.lastLogin: Argument 'when' has no date style");
+    }
+
+    @Test
     void rejectsOverloadedMessages() {
         assertError(compile(bundle(SAVE + """
                     /** Save with a name. */

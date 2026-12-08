@@ -65,6 +65,8 @@ public final class CatalogValidator {
                 } else {
                     MessageValidator.validate(text, message.arguments())
                             .forEach(problem -> errors.add(file.source() + ": " + key + ": " + problem));
+                    MessageValidator.warnings(text)
+                            .forEach(warning -> warnings.add(file.source() + ": " + key + ": " + warning));
                 }
             });
         }

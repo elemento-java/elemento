@@ -39,6 +39,7 @@ import static java.util.Locale.ROOT;
 public final class MessageValidator {
 
     private static final Set<String> SUPPORTED_SIMPLE_TYPES = Set.of("number", "date", "time");
+    private static final Set<String> DATE_TIME_TYPES = Set.of("date", "time");
     private static final Pattern NAMESPACE = Pattern.compile("[a-z][a-z0-9]*");
 
     private MessageValidator() {
@@ -88,6 +89,39 @@ public final class MessageValidator {
             }
         }
         return problems;
+    }
+
+    /**
+     * Returns problems that don't break a message, but should be fixed: {@code date} and {@code time} arguments without
+     * a style. Without a style, intl-messageformat (browser) and ICU4J (JVM) use different defaults ({@code 9/13/2020}
+     * vs. {@code Sep 13, 2020}); with {@code short}, {@code medium} or {@code long}, both produce the same output.
+     *
+     * @param text the ICU message pattern
+     * @return the warnings, empty if there are none or if the pattern has a syntax error (see {@link #validate})
+     */
+    public static List<String> warnings(String text) {
+        MessagePattern pattern;
+        try {
+            pattern = new MessagePattern(text);
+        } catch (RuntimeException e) {
+            return List.of();
+        }
+        List<String> warnings = new ArrayList<>();
+        for (int i = 0; i < pattern.countParts(); i++) {
+            Part part = pattern.getPart(i);
+            if (part.getType() == Part.Type.ARG_START && part.getArgType() == ArgType.SIMPLE) {
+                // a simple argument is ARG_START, ARG_NAME|ARG_NUMBER, ARG_TYPE, [ARG_STYLE], ARG_LIMIT
+                String name = pattern.getSubstring(pattern.getPart(i + 1));
+                String type = pattern.getSubstring(pattern.getPart(i + 2)).toLowerCase(ROOT);
+                boolean hasStyle = pattern.getPart(i + 3).getType() == Part.Type.ARG_STYLE;
+                if (DATE_TIME_TYPES.contains(type) && !hasStyle) {
+                    warnings.add("Argument '" + name + "' has no " + type + " style, so the browser and the JVM format "
+                            + "it differently. Use {" + name + ", " + type + ", short}, {" + name + ", " + type
+                            + ", medium} or {" + name + ", " + type + ", long}.");
+                }
+            }
+        }
+        return warnings;
     }
 
     /**
