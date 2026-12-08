@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.8.1] - 2026-12-08
+
 ### Added
 
 - Add the pseudo-locale `en-XA` for finding hard-coded strings: `merge-english` writes `en-XA.json` with `<pseudoLocale>true</pseudoLocale>` (or `-Delemento.i18n.pseudoLocale`), the English texts accented, padded and in brackets, e.g. `[Šéŕṽéŕ ŕéšţåŕţ ~~~~~]`. Arguments, plural and select syntax, HTML tags and entities stay untouched ([#434](https://github.com/elemento-java/elemento/issues/434))
@@ -1576,7 +1578,8 @@ Switch to Apache2 license
 - for dependency upgrades
 -->
 
-[Unreleased]: https://github.com/elemento-java/elemento/compare/v2.8.0...HEAD
+[Unreleased]: https://github.com/elemento-java/elemento/compare/v2.8.1...HEAD
+[2.8.1]: https://github.com/elemento-java/elemento/compare/v2.8.0...v2.8.1
 [2.8.0]: https://github.com/elemento-java/elemento/compare/v2.7.1...v2.8.0
 [2.7.1]: https://github.com/elemento-java/elemento/compare/v2.7.0...v2.7.1
 [2.7.0]: https://github.com/elemento-java/elemento/compare/v2.6.1...v2.7.0

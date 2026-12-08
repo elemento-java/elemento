@@ -1,6 +1,6 @@
 {
   "name": "@elemento-java/safehtml",
-  "version": "2.8.1-SNAPSHOT",
+  "version": "2.8.1",
   "private": false,
   "description": "Sets up DOMPurify as global for Elemento SafeHtml (GWT and J2CL).",
   "keywords": [
