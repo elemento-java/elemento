@@ -90,6 +90,23 @@ jobs:
           NOTES: ${{ steps.read-changelog.outputs.changes }}
         run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "Elemento $VERSION" --notes "$NOTES"
 
+  publish-npm:
+    name: Publish NPM Packages
+    runs-on: ubuntu-latest
+    needs: deploy-elemento
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm install -g npm@latest
+      - name: Publish @elemento-java/safehtml
+        working-directory: safehtml/npm
+        run: npm publish --access public
+
   publish-apidocs:
     name: Build API Documentation
     runs-on: ubuntu-latest
