@@ -46,6 +46,13 @@ core ──► logger
         └── router-processor (annotation processor for @Route)
             ├── router-processor-common (shared processor code)
             └── router-processor-cdi (CDI variant)
+
+safehtml (DOMPurify sanitizer returning SafeHtml; npm package @elemento-java/safehtml)
+
+i18n ──► intl, logger, safehtml (typed message bundles, ICU MessageFormat; npm package @elemento-java/i18n)
+  ├── i18n-processor ──► i18n, i18n-processor-common (annotation processor for @MessageBundle, shaded)
+  └── i18n-maven-plugin ──► i18n-processor-common (merge-english, merge-catalogs, validate-catalogs)
+        └── i18n-processor-common (fragments and message validation, shared by processor and plugin)
 ```
 
 Supporting modules:

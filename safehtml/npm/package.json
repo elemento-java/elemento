@@ -1,0 +1,38 @@
+{
+  "name": "@elemento-java/safehtml",
+  "version": "2.7.2-SNAPSHOT",
+  "private": false,
+  "description": "Sets up DOMPurify as global for Elemento SafeHtml (GWT and J2CL).",
+  "keywords": [
+    "dompurify",
+    "elemento",
+    "gwt",
+    "j2cl",
+    "java",
+    "safehtml",
+    "sanitizer"
+  ],
+  "homepage": "https://elemento-java.github.io/safehtml.html",
+  "bugs": {
+    "url": "https://github.com/elemento-java/elemento/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "Harald Pehl <harald.pehl@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elemento-java/elemento.git",
+    "directory": "safehtml/npm"
+  },
+  "type": "module",
+  "sideEffects": true,
+  "files": [
+    "index.js"
+  ],
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "peerDependencies": {
+    "dompurify": "^3.5.1"
+  }
+}

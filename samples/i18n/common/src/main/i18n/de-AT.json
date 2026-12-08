@@ -1,0 +1,4 @@
+{
+  "sample.ShowcaseMessages.greeting": "Servus {name}!",
+  "sample.ShowcaseMessages.welcome": "Grüß Gott beim Elemento-i18n-Beispiel!"
+}

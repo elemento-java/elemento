@@ -95,6 +95,8 @@
         <version.elemental2>1.4.0</version.elemental2>
         <version.gwt.event>1.0.0-RC1</version.gwt.event>
         <version.gwt.safehtml>1.0.0-RC1</version.gwt.safehtml>
+        <version.gson>2.15.0</version.gson>
+        <version.icu4j>79.1</version.icu4j>
         <version.junit>6.1.3</version.junit>
 
         <!-- Plugin versions -->
@@ -130,6 +132,11 @@
         <module>router-processor</module>
         <module>router-processor-cdi</module>
         <module>router-processor-common</module>
+        <module>i18n</module>
+        <module>i18n-maven-plugin</module>
+        <module>i18n-processor</module>
+        <module>i18n-processor-common</module>
+        <module>safehtml</module>
         <module>svg</module>
     </modules>
 
@@ -343,10 +350,12 @@
                     <includes>
                         <include>${project.groupId}:elemento-core</include>
                         <include>${project.groupId}:elemento-flow</include>
+                        <include>${project.groupId}:elemento-i18n</include>
                         <include>${project.groupId}:elemento-intl</include>
                         <include>${project.groupId}:elemento-logger</include>
                         <include>${project.groupId}:elemento-mathml</include>
                         <include>${project.groupId}:elemento-router</include>
+                        <include>${project.groupId}:elemento-safehtml</include>
                         <include>${project.groupId}:elemento-svg</include>
                         <include>com.google.elemental2:*</include>
                         <include>org.gwtproject.event:gwt-event</include>
@@ -602,6 +611,10 @@
                                                 <exclude name="**/class-use/**"/>
                                                 <exclude name="package-*.html"/>
                                             </fileset>
+                                            <fileset dir="i18n/target/reports/apidocs/org/jboss/elemento">
+                                                <exclude name="**/class-use/**"/>
+                                                <exclude name="package-*.html"/>
+                                            </fileset>
                                             <fileset dir="intl/target/reports/apidocs/org/jboss/elemento">
                                                 <exclude name="**/class-use/**"/>
                                                 <exclude name="package-*.html"/>
@@ -615,6 +628,10 @@
                                                 <exclude name="package-*.html"/>
                                             </fileset>
                                             <fileset dir="router/target/reports/apidocs/org/jboss/elemento">
+                                                <exclude name="**/class-use/**"/>
+                                                <exclude name="package-*.html"/>
+                                            </fileset>
+                                            <fileset dir="safehtml/target/reports/apidocs/org/jboss/elemento">
                                                 <exclude name="**/class-use/**"/>
                                                 <exclude name="package-*.html"/>
                                             </fileset>

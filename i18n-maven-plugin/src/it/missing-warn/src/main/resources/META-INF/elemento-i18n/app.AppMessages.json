@@ -1,0 +1,18 @@
+{
+  "namespace": "app",
+  "bundle": "AppMessages",
+  "messages": {
+    "app.AppMessages.title": {
+      "text": "Servers",
+      "description": "Description of app.AppMessages.title",
+      "arguments": []
+    },
+    "app.AppMessages.items": {
+      "text": "{count, plural, one {# server} other {# servers}}",
+      "description": "Description of app.AppMessages.items",
+      "arguments": [
+        "count"
+      ]
+    }
+  }
+}

@@ -48,6 +48,10 @@
         </dependency>
         <dependency>
             <groupId>org.jboss.elemento</groupId>
+            <artifactId>elemento-i18n</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.jboss.elemento</groupId>
             <artifactId>elemento-logger</artifactId>
         </dependency>
         <dependency>
@@ -57,6 +61,10 @@
         <dependency>
             <groupId>org.jboss.elemento</groupId>
             <artifactId>elemento-router</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.jboss.elemento</groupId>
+            <artifactId>elemento-safehtml</artifactId>
         </dependency>
         <dependency>
             <groupId>org.jboss.elemento</groupId>
@@ -110,6 +118,9 @@
                                     <fileset dir="../flow/src/main/java/org/jboss/elemento/">
                                         <include name="**/*.java"/>
                                     </fileset>
+                                    <fileset dir="../i18n/src/main/java/org/jboss/elemento/">
+                                        <include name="**/*.java"/>
+                                    </fileset>
                                     <fileset dir="../intl/src/main/java/org/jboss/elemento/">
                                         <include name="**/*.java"/>
                                     </fileset>
@@ -120,6 +131,9 @@
                                         <include name="**/*.java"/>
                                     </fileset>
                                     <fileset dir="../router/src/main/java/org/jboss/elemento/">
+                                        <include name="**/*.java"/>
+                                    </fileset>
+                                    <fileset dir="../safehtml/src/main/java/org/jboss/elemento/">
                                         <include name="**/*.java"/>
                                     </fileset>
                                     <fileset dir="../svg/src/main/java/org/jboss/elemento/">

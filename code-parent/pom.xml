@@ -48,6 +48,11 @@
                 <artifactId>elemento-router-processor-common</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>elemento-i18n-processor-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
 
             <!-- Elemental -->
             <dependency>
@@ -81,6 +86,16 @@
                 <groupId>org.gwtproject.safehtml</groupId>
                 <artifactId>gwt-safehtml</artifactId>
                 <version>${version.gwt.safehtml}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.google.code.gson</groupId>
+                <artifactId>gson</artifactId>
+                <version>${version.gson}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.ibm.icu</groupId>
+                <artifactId>icu4j</artifactId>
+                <version>${version.icu4j}</version>
             </dependency>
 
             <!-- Test -->

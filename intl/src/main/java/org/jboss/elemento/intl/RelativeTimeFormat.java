@@ -22,7 +22,6 @@ import jsinterop.annotations.JsType;
 import jsinterop.base.JsArrayLike;
 
 import static jsinterop.annotations.JsPackage.GLOBAL;
-import static jsinterop.base.Js.undefined;
 import static org.jboss.elemento.intl.RelativeTimeFormatOptions.relativeTimeFormatOptions;
 
 /**
@@ -42,7 +41,7 @@ public class RelativeTimeFormat {
 
     @JsOverlay
     public static RelativeTimeFormat relativeTimeFormat() {
-        return new RelativeTimeFormat(undefined(), relativeTimeFormatOptions());
+        return new RelativeTimeFormat(DefaultLocale.localeArgument(), relativeTimeFormatOptions());
     }
 
     @JsOverlay
@@ -67,7 +66,7 @@ public class RelativeTimeFormat {
 
     @JsOverlay
     public static RelativeTimeFormat relativeTimeFormat(RelativeTimeFormatOptions options) {
-        return new RelativeTimeFormat(undefined(), options);
+        return new RelativeTimeFormat(DefaultLocale.localeArgument(), options);
     }
 
     @JsOverlay

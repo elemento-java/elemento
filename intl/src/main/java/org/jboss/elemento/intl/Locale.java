@@ -16,6 +16,7 @@
 package org.jboss.elemento.intl;
 
 import elemental2.core.JsArray;
+import jsinterop.annotations.JsMethod;
 import jsinterop.annotations.JsType;
 
 import static jsinterop.annotations.JsPackage.GLOBAL;
@@ -58,5 +59,7 @@ public class Locale {
     public native WeekInfo getWeekInfo();
     public native Locale maximize();
     public native Locale minimize();
+    /** The full language tag of this locale, including Unicode extensions, e.g. {@code "de-CH-u-nu-latn"}. */
+    @JsMethod(name = "toString") public native String toString_();
     // @formatter:on
 }

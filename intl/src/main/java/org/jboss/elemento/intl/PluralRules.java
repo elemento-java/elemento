@@ -22,7 +22,6 @@ import jsinterop.annotations.JsType;
 import jsinterop.base.JsArrayLike;
 
 import static jsinterop.annotations.JsPackage.GLOBAL;
-import static jsinterop.base.Js.undefined;
 import static org.jboss.elemento.intl.PluralRulesOptions.pluralRulesOptions;
 
 /**
@@ -44,7 +43,7 @@ public class PluralRules {
 
     @JsOverlay
     public static PluralRules pluralRules() {
-        return new PluralRules(undefined(), pluralRulesOptions());
+        return new PluralRules(DefaultLocale.localeArgument(), pluralRulesOptions());
     }
 
     @JsOverlay
@@ -69,7 +68,7 @@ public class PluralRules {
 
     @JsOverlay
     public static PluralRules pluralRules(PluralRulesOptions options) {
-        return new PluralRules(undefined(), options);
+        return new PluralRules(DefaultLocale.localeArgument(), options);
     }
 
     @JsOverlay
