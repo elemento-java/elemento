@@ -11,6 +11,7 @@ Elemento simplifies working with [Elemental2](https://github.com/google/elementa
 - Thin [logging](https://elemento-java.github.io/logger.html) wrapper around `console.log` using categories, log levels, and a predefined log format.
 - Simple, non-invasive, slash-based [router](https://elemento-java.github.io/router.html) with support for parameters and asynchronous loaders (`/a/:b/c`)
 - Support of the [Intl](https://elemento-java.github.io/intl.html) JavaScript API
+- Typed [message bundles](https://elemento-java.github.io/i18n.html) with ICU MessageFormat: English compiled in, translations loaded at runtime
 - Ready to be used with [GWT](https://www.gwtproject.org/) and [J2CL](https://github.com/google/j2cl)
 - Minimal dependencies
     - [Elemental2](https://github.com/google/elemental2) (`elemental2-core`, `elemental2-dom` and `elemental2-webstorage`)

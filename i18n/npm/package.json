@@ -1,0 +1,41 @@
+{
+  "name": "@elemento-java/i18n",
+  "version": "2.7.2-SNAPSHOT",
+  "private": false,
+  "description": "Sets up intl-messageformat and DOMPurify as globals for Elemento I18n (GWT and J2CL).",
+  "keywords": [
+    "elemento",
+    "gwt",
+    "i18n",
+    "icu",
+    "intl-messageformat",
+    "j2cl",
+    "java"
+  ],
+  "homepage": "https://elemento-java.github.io/i18n.html",
+  "bugs": {
+    "url": "https://github.com/elemento-java/elemento/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "Harald Pehl <harald.pehl@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elemento-java/elemento.git",
+    "directory": "i18n/npm"
+  },
+  "type": "module",
+  "sideEffects": true,
+  "files": [
+    "index.js"
+  ],
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "dependencies": {
+    "@elemento-java/safehtml": "2.7.2-SNAPSHOT"
+  },
+  "peerDependencies": {
+    "intl-messageformat": "^12.2.1"
+  }
+}

@@ -82,6 +82,11 @@
                 <artifactId>gwt-safehtml</artifactId>
                 <version>${version.gwt.safehtml}</version>
             </dependency>
+            <dependency>
+                <groupId>com.ibm.icu</groupId>
+                <artifactId>icu4j</artifactId>
+                <version>${version.icu4j}</version>
+            </dependency>
 
             <!-- Test -->
             <dependency>
