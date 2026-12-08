@@ -110,7 +110,14 @@ class LocalesTest {
     @Test
     void resolvesNothingForEnglish() {
         assertEquals(List.of(), Locales.resolve("en", List.of("en", "de")));
-        assertEquals(List.of(), Locales.resolve("en-GB", List.of("en-GB", "de")));
+        assertEquals(List.of(), Locales.resolve("en-GB", List.of("en", "de")));
+    }
+
+    @Test
+    void resolvesCatalogsOfEnglishVariants() {
+        assertEquals(List.of("en-GB"), Locales.resolve("en-GB", List.of("en", "en-GB", "de")));
+        assertEquals(List.of("en-XA"), Locales.resolve("en-XA", List.of("en-XA")));
+        assertEquals(List.of("en-GB"), Locales.resolve("en-GB-u-nu-latn", List.of("en-GB")));
     }
 
     @Test

@@ -191,4 +191,11 @@ class CatalogFilesTest {
         assertTrue(Fixtures.catalog("en-GB.json", "en-GB", Map.of()).isEnglish());
         assertFalse(Fixtures.catalog("eo.json", "eo", Map.of()).isEnglish());
     }
+
+    @Test
+    void onlyPlainEnglishIsCompiledIn() {
+        assertTrue(Fixtures.catalog("en.json", "en", Map.of()).isCompiledIn());
+        assertFalse(Fixtures.catalog("en-GB.json", "en-GB", Map.of()).isCompiledIn());
+        assertFalse(Fixtures.catalog("en-XA.json", "en-XA", Map.of()).isCompiledIn());
+    }
 }

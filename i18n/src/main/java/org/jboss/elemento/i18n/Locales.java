@@ -80,15 +80,16 @@ final class Locales {
     /**
      * Returns the available locales whose catalogs should be loaded for the given canonical locale, most specific first.
      * The locale is truncated subtag by subtag ({@code zh-Hant-TW} → {@code zh-Hant} → {@code zh}); Unicode extensions are
-     * ignored. English needs no catalog, so English locales resolve to an empty list. Available locales are returned as
-     * given; malformed ones are skipped.
+     * ignored. The English texts are compiled in, so plain {@code en} is never resolved, but variants such as {@code en-GB}
+     * or the pseudo-locale {@code en-XA} are, if available. Available locales are returned as given; malformed ones are
+     * skipped.
      */
     static List<String> resolve(String locale, Collection<String> available) {
-        if (ENGLISH.equals(language(locale))) {
-            return Collections.emptyList();
-        }
         List<String> resolved = new ArrayList<>();
         for (String candidate : candidates(locale)) {
+            if (ENGLISH.equalsIgnoreCase(candidate)) {
+                continue; // the compiled-in English texts need no catalog
+            }
             for (String availableLocale : available) {
                 Optional<String> canonical = canonical(availableLocale);
                 if (canonical.isPresent() && canonical.get().equalsIgnoreCase(candidate)) {

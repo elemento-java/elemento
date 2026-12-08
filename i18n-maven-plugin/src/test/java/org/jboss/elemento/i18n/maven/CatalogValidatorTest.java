@@ -153,12 +153,31 @@ class CatalogValidatorTest {
 
     @Test
     void warnsAboutEnglishCatalogs() {
+        ValidationReport report = validate(Set.of(), List.of(catalog("en.json", "en", Map.of(TITLE, "Title"))),
+                List.of(), true);
+
+        assertEquals(List.of(), report.errors());
+        assertEquals(List.of("en.json is never loaded: English texts are compiled into the message bundles"),
+                report.warnings());
+    }
+
+    @Test
+    void validatesCatalogsOfEnglishVariants() {
+        ValidationReport report = validate(Set.of(), List.of(catalog("en-GB.json", "en-GB",
+                Map.of(TITLE, "Colour {name}", "app.AppMessages.removed", "Removed"))), List.of(), true);
+
+        assertEquals(2, report.errors().size(), report.errors().toString());
+        assertTrue(report.errors().stream().anyMatch(error -> error.startsWith("en-GB.json: orphaned key")));
+        assertTrue(report.errors().stream().anyMatch(error -> error.startsWith("en-GB.json: " + TITLE + ": ")));
+    }
+
+    @Test
+    void englishVariantsAreNeverIncomplete() {
         ValidationReport report = validate(Set.of(), List.of(catalog("en-GB.json", "en-GB", Map.of(TITLE, "Title"))),
                 List.of(), true);
 
         assertEquals(List.of(), report.errors());
-        assertEquals(List.of("en-GB.json is never loaded: English texts are compiled into the message bundles"),
-                report.warnings());
+        assertEquals(List.of(), report.warnings());
     }
 
     @Test

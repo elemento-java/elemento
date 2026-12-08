@@ -33,7 +33,8 @@ import org.jboss.elemento.i18n.processor.common.MessageValidator;
  *     values, broken ICU syntax and wrong arguments.</li>
  *     <li>Missing translations: warnings, or errors with {@code failOnMissing}. A key counts as translated if the
  *     locale or a less specific one ({@code de} for {@code de-AT}) translates it, in the application or in a catalog
- *     artifact, the same way the runtime looks it up.</li>
+ *     artifact, the same way the runtime looks it up. English variants such as {@code en-GB} are never incomplete: the
+ *     runtime falls back to the compiled-in English texts.</li>
  *     <li>Problems in catalog artifacts are warnings: the application can't fix them, but can override the keys.</li>
  * </ul>
  */
@@ -53,7 +54,7 @@ public final class CatalogValidator {
         SortedMap<String, FragmentMessage> expected = fragments.messages(namespaces);
 
         for (CatalogFile file : application) {
-            if (file.isEnglish()) {
+            if (file.isCompiledIn()) {
                 warnings.add(file.source() + " is never loaded: English texts are compiled into the message bundles");
                 continue;
             }
@@ -71,7 +72,7 @@ public final class CatalogValidator {
             });
         }
         for (CatalogFile file : artifacts) {
-            if (!file.isEnglish()) {
+            if (!file.isCompiledIn()) {
                 Set<String> overridden = new HashSet<>();
                 application.stream().filter(app -> app.locale().equals(file.locale()))
                         .forEach(app -> overridden.addAll(app.messages().keySet()));

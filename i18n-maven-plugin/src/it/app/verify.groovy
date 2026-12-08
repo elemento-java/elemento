@@ -37,3 +37,8 @@ assert arb['@app.AppMessages.items'] == [description: 'Description of app.AppMes
 assert arb['@app.AppMessages.title'] == [description: 'Description of app.AppMessages.title'] // no placeholders
 assert arb.keySet().findAll { !it.startsWith('@') } == english.keySet() // the same messages as en.json
 assert new File(i18n, 'en.arb').text.startsWith('{\n  "@@locale": "en",\n  "app.AppMessages.items"') // sorted
+
+def pseudo = new JsonSlurper().parse(new File(i18n, 'en-XA.json'), 'UTF-8')
+assert pseudo == ['app.AppMessages.items': '[{count, plural, one {# šéŕṽéŕ ~~~} other {# šéŕṽéŕš ~~~}}]',
+                  'app.AppMessages.title': '[Šéŕṽéŕš ~~~]', 'lib.LibMessages.empty': '[Ñö ŕéšûļţš ~~~]',
+                  'lib.LibMessages.save': '[Šåṽé ~~]']

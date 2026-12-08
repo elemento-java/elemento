@@ -7,6 +7,14 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Add the pseudo-locale `en-XA` for finding hard-coded strings: `merge-english` writes `en-XA.json` with `<pseudoLocale>true</pseudoLocale>` (or `-Delemento.i18n.pseudoLocale`), the English texts accented, padded and in brackets, e.g. `[Šéŕṽéŕ ŕéšţåŕţ ~~~~~]`. Arguments, plural and select syntax, HTML tags and entities stay untouched ([#434](https://github.com/elemento-java/elemento/issues/434))
+
+### Changed
+
+- Load catalogs of English variants such as `en-GB` or `en-XA` in `I18n.load(...)`, if available. They only need the messages that differ from the compiled-in English; only plain `en` is never loaded. `validate-catalogs` no longer warns about `en-*` catalogs, but checks them like other catalogs without reporting missing translations ([#434](https://github.com/elemento-java/elemento/issues/434))
+
 ### Fixed
 
 - Make the fields of `TextInfo` and `WeekInfo` public, so code outside `org.jboss.elemento.intl` can read the results of `Locale.getTextInfo()` and `Locale.getWeekInfo()`. Remove `WeekInfo.minimalDays`, which has been removed from the spec ([#447](https://github.com/elemento-java/elemento/issues/447))

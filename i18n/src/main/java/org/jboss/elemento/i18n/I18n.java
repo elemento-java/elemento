@@ -47,7 +47,8 @@ import static java.util.Objects.requireNonNull;
  * <li>The requested locale is validated and canonicalized ({@code de_at} → {@code de-AT}). A malformed request falls back
  * to the browser language, then to {@code en}.</li>
  * <li>The catalogs to load are resolved from the available locales, most specific first: {@code de-AT} loads
- * {@code de-AT} and {@code de}, if available. English needs no catalog.</li>
+ * {@code de-AT} and {@code de}, if available. Plain English needs no catalog, but English variants such as {@code en-GB}
+ * or the pseudo-locale {@code en-XA} load their catalog, if available.</li>
  * <li>The catalogs are fetched with the loader and installed in the {@link Catalog}.</li>
  * <li>The effective locale is computed: the requested locale if its language matches the loaded catalog, otherwise the
  * catalog's locale ({@code en} if none). It is used to format messages, set as {@link DefaultLocale} of

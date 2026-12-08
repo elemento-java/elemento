@@ -54,6 +54,7 @@
                 </executions>
                 <configuration>
                     <failOnMissing>true</failOnMissing>
+                    <pseudoLocale>true</pseudoLocale>
                 </configuration>
             </plugin>
         </plugins>

@@ -33,8 +33,19 @@ public record CatalogFile(String source, String locale, Map<String, String> mess
         nonStringKeys = List.copyOf(nonStringKeys);
     }
 
-    /** @return whether this catalog is for an English locale, which the runtime never loads */
+    /**
+     * @return whether this catalog is for an English locale. English catalogs are never incomplete: the runtime falls back
+     *         to the English texts compiled into the message bundles.
+     */
     public boolean isEnglish() {
         return locale.equals("en") || locale.startsWith("en-");
+    }
+
+    /**
+     * @return whether this catalog is for plain {@code en}, whose texts are compiled into the message bundles. The runtime
+     *         never loads it, but loads English variants such as {@code en-GB} or the pseudo-locale {@code en-XA}.
+     */
+    public boolean isCompiledIn() {
+        return locale.equals("en");
     }
 }

@@ -31,7 +31,7 @@ import org.apache.maven.plugins.annotations.ResolutionScope;
 /**
  * Merges the English texts of all message bundles (the fragments of the project and its compile dependencies) into
  * the catalogs translators start from: the flat {@code en.json}, and {@code en.arb} with the descriptions for
- * translators and the placeholders of each message.
+ * translators and the placeholders of each message. Optionally writes the pseudo-locale catalog {@code en-XA.json}.
  */
 @Mojo(name = "merge-english", defaultPhase = LifecyclePhase.PROCESS_CLASSES,
         requiresDependencyResolution = ResolutionScope.COMPILE, threadSafe = true)
@@ -47,6 +47,14 @@ public class MergeEnglishMojo extends AbstractI18nMojo {
     @Parameter
     List<String> namespaces;
 
+    /**
+     * Whether to write the pseudo-locale catalog {@code en-XA.json} as well: the English texts accented, padded and in
+     * brackets, e.g. {@code [Šéŕṽéŕ ŕéšţåŕţ ~~~~~]}. Text that shows up as plain English when the application runs in
+     * {@code en-XA} is hard-coded. Meant for development builds, not for production.
+     */
+    @Parameter(property = "elemento.i18n.pseudoLocale", defaultValue = "false")
+    boolean pseudoLocale;
+
     @Override
     void run() throws IOException, MojoExecutionException {
         Fragments fragments = Fragments.load(classpath());
@@ -60,5 +68,10 @@ public class MergeEnglishMojo extends AbstractI18nMojo {
         CatalogWriter.writeArb(ENGLISH, fragments.messages(included), output.resolve(ENGLISH + ".arb"));
         getLog().info("Wrote " + english.size() + " English messages to " + output.resolve(ENGLISH + ".json")
                 + " and " + output.resolve(ENGLISH + ".arb"));
+        if (pseudoLocale) {
+            Path pseudo = output.resolve(PseudoLocalizer.LOCALE + ".json");
+            CatalogWriter.write(PseudoLocalizer.pseudoLocalize(english), pseudo);
+            getLog().info("Wrote " + english.size() + " pseudo-localized messages to " + pseudo);
+        }
     }
 }
