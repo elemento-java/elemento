@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+     Copyright 2023 Red Hat
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+         https://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.jboss.elemento</groupId>
+        <artifactId>elemento-code-parent</artifactId>
+        <version>2.7.2-SNAPSHOT</version>
+        <relativePath>../code-parent/pom.xml</relativePath>
+    </parent>
+
+    <artifactId>elemento-i18n-processor</artifactId>
+    <packaging>jar</packaging>
+    <name>Elemento I18n Processor</name>
+    <description>Annotation processor for typed message bundles</description>
+
+    <properties>
+        <version.compile.testing>0.24.0</version.compile.testing>
+        <version.javapoet>0.23.0</version.javapoet>
+        <version.jspecify>1.0.0</version.jspecify>
+        <version.truth>1.4.5</version.truth>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>elemento-i18n-processor-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.palantir.javapoet</groupId>
+            <artifactId>javapoet</artifactId>
+            <version>${version.javapoet}</version>
+        </dependency>
+        <!-- Test dependencies -->
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>elemento-i18n</artifactId>
+            <version>${project.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.google.testing.compile</groupId>
+            <artifactId>compile-testing</artifactId>
+            <version>${version.compile.testing}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.google.truth</groupId>
+            <artifactId>truth</artifactId>
+            <version>${version.truth}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.jspecify</groupId>
+            <artifactId>jspecify</artifactId>
+            <version>${version.jspecify}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <configuration>
+                    <!-- Rebuild the jar on every run, otherwise shade re-shades its own output in non-clean builds -->
+                    <forceCreation>true</forceCreation>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <!-- Relocated, so the processor never clashes with other versions on the processor path -->
+                            <minimizeJar>true</minimizeJar>
+                            <artifactSet>
+                                <includes>
+                                    <include>${project.groupId}:elemento-i18n-processor-common</include>
+                                    <include>com.ibm.icu:icu4j</include>
+                                    <include>com.google.code.gson:gson</include>
+                                    <include>com.palantir.javapoet:javapoet</include>
+                                </includes>
+                            </artifactSet>
+                            <relocations>
+                                <relocation>
+                                    <pattern>com.ibm.icu</pattern>
+                                    <shadedPattern>org.jboss.elemento.i18n.processor.shaded.icu</shadedPattern>
+                                </relocation>
+                                <relocation>
+                                    <pattern>com.google.gson</pattern>
+                                    <shadedPattern>org.jboss.elemento.i18n.processor.shaded.gson</shadedPattern>
+                                </relocation>
+                                <relocation>
+                                    <pattern>com.palantir.javapoet</pattern>
+                                    <shadedPattern>org.jboss.elemento.i18n.processor.shaded.javapoet</shadedPattern>
+                                </relocation>
+                                <relocation>
+                                    <pattern>org.jboss.elemento.i18n.processor.common</pattern>
+                                    <shadedPattern>org.jboss.elemento.i18n.processor.shaded.common</shadedPattern>
+                                </relocation>
+                            </relocations>
+                            <filters>
+                                <filter>
+                                    <artifact>*:*</artifact>
+                                    <excludes>
+                                        <exclude>META-INF/MANIFEST.MF</exclude>
+                                        <exclude>META-INF/*.SF</exclude>
+                                        <exclude>META-INF/*.DSA</exclude>
+                                        <exclude>META-INF/*.RSA</exclude>
+                                        <exclude>META-INF/versions/**/module-info.class</exclude>
+                                        <exclude>module-info.class</exclude>
+                                    </excludes>
+                                </filter>
+                                <filter>
+                                    <!-- MessagePattern only parses and needs no locale data (28 MB) -->
+                                    <artifact>com.ibm.icu:icu4j</artifact>
+                                    <excludes>
+                                        <exclude>com/ibm/icu/impl/data/**</exclude>
+                                        <exclude>com/ibm/icu/impl/duration/**</exclude>
+                                    </excludes>
+                                </filter>
+                            </filters>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

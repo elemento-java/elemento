@@ -132,6 +132,8 @@
         <module>router-processor-cdi</module>
         <module>router-processor-common</module>
         <module>i18n</module>
+        <module>i18n-processor</module>
+        <module>i18n-processor-common</module>
         <module>safehtml</module>
         <module>svg</module>
     </modules>
