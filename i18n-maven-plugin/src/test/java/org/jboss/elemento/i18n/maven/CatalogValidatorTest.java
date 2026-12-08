@@ -92,6 +92,20 @@ class CatalogValidatorTest {
     }
 
     @Test
+    void warnsAboutDateArgumentsWithoutStyle() {
+        ValidationReport report = validate(Set.of(), List.of(catalog("de.json", "de", with(COMPLETE, TITLE,
+                "Stand {when, date}"))), List.of(), false);
+
+        assertEquals(1, report.errors().size(), report.errors().toString()); // 'when' is no argument of the title
+        report = validate(Set.of(), List.of(catalog("de.json", "de", with(COMPLETE, ITEMS,
+                "{count, plural, other {# Einträge, Stand {count, time}}}"))), List.of(), false);
+
+        assertEquals(List.of(), report.errors());
+        assertEquals(1, report.warnings().size(), report.warnings().toString());
+        assertTrue(report.warnings().get(0).startsWith("de.json: " + ITEMS + ": Argument 'count' has no time style"));
+    }
+
+    @Test
     void reportsNonStringValues() {
         ValidationReport report = validate(Set.of(), List.of(new CatalogFile("de.json", "de", COMPLETE,
                 List.of("app.AppMessages.count"))), List.of(), false);

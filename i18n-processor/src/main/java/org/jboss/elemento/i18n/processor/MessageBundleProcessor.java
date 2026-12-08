@@ -246,6 +246,8 @@ public final class MessageBundleProcessor extends AbstractProcessor {
                     + problem, method));
             return Optional.empty();
         }
+        MessageValidator.warnings(english.get()).forEach(warning -> messager.printMessage(Kind.WARNING,
+                keyPrefix + method.getSimpleName() + ": " + warning, method));
         return Optional.of(new MessageModel(method.getSimpleName().toString(), english.get(), Descriptions.of(javadoc),
                 List.copyOf(parameters.values()), richText));
     }
