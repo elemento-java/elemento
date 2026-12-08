@@ -1,0 +1,15 @@
+{
+  "@@locale": "de",
+  "app.AppMessages.title": "Server",
+  "@app.AppMessages.title": {
+    "description": "Description of app.AppMessages.title"
+  },
+  "app.AppMessages.items": "{count, plural, one {# Server} other {# Server}}",
+  "@app.AppMessages.items": {
+    "description": "Description of app.AppMessages.items",
+    "placeholders": {
+      "count": {}
+    }
+  },
+  "lib.LibMessages.save": "Ablegen"
+}

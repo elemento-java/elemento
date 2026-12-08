@@ -1,0 +1,5 @@
+{
+  "app.AppMessages.title": "Server",
+  "app.AppMessages.items": "{count, plural, one {# Server} other {# Server}}",
+  "lib.LibMessages.save": "Ablegen"
+}

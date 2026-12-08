@@ -19,8 +19,12 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Map;
+import java.util.SortedMap;
+import java.util.TreeMap;
 
+import org.jboss.elemento.i18n.processor.common.FragmentMessage;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -36,5 +40,35 @@ class CatalogWriterTest {
 
         assertEquals("{\n  \"a\": \"it's\",\n  \"b\": \"<b>Grüße</b>\"\n}\n",
                 Files.readString(file, StandardCharsets.UTF_8));
+    }
+
+    @Test
+    void writesArbWithDescriptionsAndPlaceholders(@TempDir Path temp) throws IOException {
+        Path file = temp.resolve("target/i18n/en.arb");
+        SortedMap<String, FragmentMessage> messages = new TreeMap<>(Map.of(
+                "acme.ServerMessages.servers", new FragmentMessage("acme.ServerMessages.servers",
+                        "{count, plural, one {# server} other {# servers}}", "Number of running servers.",
+                        List.of("count")),
+                "acme.ServerMessages.save", new FragmentMessage("acme.ServerMessages.save", "<b>Save</b>",
+                        "Label of the \"save\" button.", List.of())));
+
+        CatalogWriter.writeArb("en", messages, file);
+
+        assertEquals("""
+                {
+                  "@@locale": "en",
+                  "acme.ServerMessages.save": "<b>Save</b>",
+                  "@acme.ServerMessages.save": {
+                    "description": "Label of the \\"save\\" button."
+                  },
+                  "acme.ServerMessages.servers": "{count, plural, one {# server} other {# servers}}",
+                  "@acme.ServerMessages.servers": {
+                    "description": "Number of running servers.",
+                    "placeholders": {
+                      "count": {}
+                    }
+                  }
+                }
+                """, Files.readString(file, StandardCharsets.UTF_8));
     }
 }

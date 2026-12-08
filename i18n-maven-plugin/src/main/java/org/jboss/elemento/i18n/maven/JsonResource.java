@@ -19,13 +19,19 @@ package org.jboss.elemento.i18n.maven;
  * A JSON file found in a directory or a jar.
  *
  * @param source  where the file comes from, for messages (a file path, or {@code <jar>!/<entry>})
- * @param name    the file name, e.g. {@code de.json}
+ * @param name    the file name, e.g. {@code de.json} or {@code de.arb}
  * @param content the content, decoded as UTF-8
  */
 public record JsonResource(String source, String name, String content) {
 
-    /** @return the file name without the {@code .json} extension */
+    /** @return the file name without its extension, e.g. {@code de} for {@code de.json} */
     public String baseName() {
-        return name.substring(0, name.length() - ClasspathResources.JSON.length());
+        int dot = name.lastIndexOf('.');
+        return dot == -1 ? name : name.substring(0, dot);
+    }
+
+    /** @return whether this is an ARB file ({@code *.arb}) */
+    public boolean isArb() {
+        return ClasspathResources.hasExtension(name, ClasspathResources.ARB);
     }
 }

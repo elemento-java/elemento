@@ -79,6 +79,18 @@ class CatalogMergerTest {
     }
 
     @Test
+    void conflictsPointToTheApplicationsCatalogOfTheLocale() {
+        MergeResult result = CatalogMerger.merge(
+                List.of(catalog("widgets-de.jar", "de", Map.of("widgets.Table.empty", "Keine Ergebnisse")),
+                        catalog("acme-de.jar", "de", Map.of("widgets.Table.empty", "Nichts gefunden"))),
+                List.of(catalog("src/main/i18n/de.arb", "de", Map.of("app.Messages.title", "Titel"))), CATALOGS);
+
+        assertEquals(1, result.conflicts().size());
+        String conflict = result.conflicts().get(0);
+        assertTrue(conflict.contains("Define 'widgets.Table.empty' in src/main/i18n/de.arb"), conflict);
+    }
+
+    @Test
     void identicalTranslationsAreNoConflict() {
         MergeResult result = CatalogMerger.merge(
                 List.of(catalog("widgets-de.jar", "de", Map.of("widgets.Table.empty", "Keine Ergebnisse")),

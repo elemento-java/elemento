@@ -96,6 +96,91 @@ class CatalogFilesTest {
     }
 
     @Test
+    void readsArbAndIgnoresMetadata(@TempDir Path temp) throws IOException {
+        directory(temp, Map.of("de.arb", "{\"@@locale\": \"de\", \"@@last_modified\": \"2026-12-08\", \"a\": \"A\", "
+                + "\"@a\": {\"description\": \"The letter A\", \"placeholders\": {}}}"));
+
+        List<CatalogFile> catalogs = CatalogFiles.fromDirectory(temp);
+
+        assertEquals(1, catalogs.size());
+        assertEquals("de", catalogs.get(0).locale());
+        assertEquals(Map.of("a", "A"), catalogs.get(0).messages());
+        assertEquals(List.of(), catalogs.get(0).nonStringKeys());
+    }
+
+    @Test
+    void doesNotIgnoreMetadataInFlatCatalogs(@TempDir Path temp) throws IOException {
+        directory(temp, Map.of("de.json", "{\"a\": \"A\", \"@a\": {}}"));
+
+        assertEquals(List.of("@a"), CatalogFiles.fromDirectory(temp).get(0).nonStringKeys());
+    }
+
+    @Test
+    void readsArbWithoutLocale(@TempDir Path temp) throws IOException {
+        directory(temp, Map.of("de-CH.arb", "{\"a\": \"A\"}"));
+
+        assertEquals("de-CH", CatalogFiles.fromDirectory(temp).get(0).locale());
+    }
+
+    @Test
+    void acceptsArbLocalesWithUnderscores(@TempDir Path temp) throws IOException {
+        directory(temp, Map.of("de-AT.arb", "{\"@@locale\": \"de_AT\"}"));
+
+        assertEquals("de-AT", CatalogFiles.fromDirectory(temp).get(0).locale());
+    }
+
+    @Test
+    void rejectsArbLocalesThatDoNotMatchTheFileName(@TempDir Path temp) throws IOException {
+        directory(temp, Map.of("de.arb", "{\"@@locale\": \"fr\"}"));
+
+        I18nBuildException e = assertThrows(I18nBuildException.class, () -> CatalogFiles.fromDirectory(temp));
+
+        assertTrue(e.getMessage().contains("'@@locale' is 'fr', but the file name says 'de'"), e.getMessage());
+        assertTrue(e.getMessage().contains("de.arb"), e.getMessage());
+    }
+
+    @Test
+    void rejectsArbLocalesThatAreNoStrings(@TempDir Path temp) throws IOException {
+        directory(temp, Map.of("de.arb", "{\"@@locale\": 1}"));
+
+        I18nBuildException e = assertThrows(I18nBuildException.class, () -> CatalogFiles.fromDirectory(temp));
+
+        assertTrue(e.getMessage().contains("'@@locale' is 1, but the file name says 'de'"), e.getMessage());
+    }
+
+    @Test
+    void rejectsTwoCatalogsForTheSameLocaleInADirectory(@TempDir Path temp) throws IOException {
+        directory(temp, Map.of("de.json", "{}", "de.arb", "{}", "fr.json", "{}"));
+
+        I18nBuildException e = assertThrows(I18nBuildException.class, () -> CatalogFiles.fromDirectory(temp));
+
+        assertTrue(e.getMessage().contains("Two catalogs for locale 'de'"), e.getMessage());
+        assertTrue(e.getMessage().contains(temp.resolve("de.arb").toString())
+                && e.getMessage().contains(temp.resolve("de.json").toString()), e.getMessage());
+    }
+
+    @Test
+    void rejectsTwoCatalogsForTheSameLocaleInAnArtifact(@TempDir Path temp) throws IOException {
+        Path jar = jar(temp.resolve("widgets-de.jar"), Map.of("META-INF/elemento-i18n/catalogs/de.json", "{}",
+                "META-INF/elemento-i18n/catalogs/de.arb", "{}"));
+
+        I18nBuildException e = assertThrows(I18nBuildException.class, () -> CatalogFiles.fromArtifacts(List.of(jar)));
+
+        assertTrue(e.getMessage().contains("Two catalogs for locale 'de'"), e.getMessage());
+        assertTrue(e.getMessage().contains("widgets-de.jar!/META-INF/elemento-i18n/catalogs/de.arb"), e.getMessage());
+    }
+
+    @Test
+    void readsTheSameLocaleFromDifferentArtifacts(@TempDir Path temp) throws IOException {
+        Path widgets = jar(temp.resolve("widgets-de.jar"), Map.of("META-INF/elemento-i18n/catalogs/de.json", "{}"));
+        Path extras = jar(temp.resolve("extras-de.jar"), Map.of("META-INF/elemento-i18n/catalogs/de.arb", "{}"));
+
+        List<CatalogFile> catalogs = CatalogFiles.fromArtifacts(List.of(widgets, extras));
+
+        assertEquals(List.of("de", "de"), catalogs.stream().map(CatalogFile::locale).toList());
+    }
+
+    @Test
     void hasNoCatalogsIfTheDirectoryDoesNotExist(@TempDir Path temp) throws IOException {
         assertTrue(CatalogFiles.fromDirectory(temp.resolve("src/main/i18n")).isEmpty());
     }
