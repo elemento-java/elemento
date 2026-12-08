@@ -145,11 +145,6 @@ msg "   4. ${CYAN}Commit${NOFORMAT} and ${CYAN}push${NOFORMAT} to origin (which 
 msg "   5. Bump the version to ${CYAN}${SNAPSHOT_VERSION}${NOFORMAT}"
 msg "   6. ${CYAN}Commit${NOFORMAT} and ${CYAN}push${NOFORMAT} to origin"
 msg ""
-# TODO: Remove this reminder once @elemento-java/safehtml and @elemento-java/i18n have been published by the release workflow
-msg "${YELLOW}Before you continue:${NOFORMAT} Set up the ${CYAN}trusted publishers${NOFORMAT} for ${CYAN}@elemento-java/safehtml${NOFORMAT} and ${CYAN}@elemento-java/i18n${NOFORMAT}"
-msg "at https://www.npmjs.com/package/@elemento-java/<package>/access ${YELLOW}right before${NOFORMAT} this release:"
-msg "unvalidated configs expire if no publish uses them within ~48 hours."
-msg ""
 echo "Do you wish to continue?"
 select yn in "Yes" "No"; do
     case $yn in
