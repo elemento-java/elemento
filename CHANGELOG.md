@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-12-08
+
 ### Added
 
 - Add `elemento-i18n`, typed message bundles with ICU MessageFormat: `@MessageBundle` (with a required namespace) and `@Message`, compiled-in English, translations loaded at runtime with `I18n.load(...)`, a fallback chain (translation → less specific translation → English), one effective locale for messages, `<html lang>` and `DefaultLocale`, and rich-text messages returning `SafeHtml`. Messages are formatted with intl-messageformat in the browser (set up by the new npm package `@elemento-java/i18n`) and with ICU4J on the JVM ([#429](https://github.com/elemento-java/elemento/issues/429))
@@ -1562,7 +1564,8 @@ Switch to Apache2 license
 - for dependency upgrades
 -->
 
-[Unreleased]: https://github.com/elemento-java/elemento/compare/v2.7.1...HEAD
+[Unreleased]: https://github.com/elemento-java/elemento/compare/v2.8.0...HEAD
+[2.8.0]: https://github.com/elemento-java/elemento/compare/v2.7.1...v2.8.0
 [2.7.1]: https://github.com/elemento-java/elemento/compare/v2.7.0...v2.7.1
 [2.7.0]: https://github.com/elemento-java/elemento/compare/v2.6.1...v2.7.0
 [2.6.1]: https://github.com/elemento-java/elemento/compare/v2.6.0...v2.6.1
