@@ -20,11 +20,19 @@ import jsinterop.annotations.JsType;
 
 import static jsinterop.annotations.JsPackage.GLOBAL;
 
-@SuppressWarnings("unused")
+/**
+ * Week information of a locale as returned by {@link Locale#getWeekInfo()}. Days are numbered from 1 (Monday) to 7
+ * (Sunday).
+ *
+ * @see <a
+ * href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/getWeekInfo">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/getWeekInfo</a>
+ */
 @JsType(isNative = true, namespace = GLOBAL, name = "Object")
 public class WeekInfo {
 
-    int firstDay;
-    JsArray<Integer> weekend;
-    int minimalDays;
+    /** The first day of the week: 1 (Monday) to 7 (Sunday). */
+    public int firstDay;
+
+    /** The days of the weekend: each from 1 (Monday) to 7 (Sunday). */
+    public JsArray<Integer> weekend;
 }

@@ -19,9 +19,15 @@ import jsinterop.annotations.JsType;
 
 import static jsinterop.annotations.JsPackage.GLOBAL;
 
-@SuppressWarnings("unused")
+/**
+ * Text information of a locale as returned by {@link Locale#getTextInfo()}.
+ *
+ * @see <a
+ * href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/getTextInfo">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Locale/getTextInfo</a>
+ */
 @JsType(isNative = true, namespace = GLOBAL, name = "Object")
 public class TextInfo {
 
-    String direction;
+    /** The text direction of the locale: {@code "ltr"} (left-to-right) or {@code "rtl"} (right-to-left). */
+    public String direction;
 }

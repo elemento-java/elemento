@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Make the fields of `TextInfo` and `WeekInfo` public, so code outside `org.jboss.elemento.intl` can read the results of `Locale.getTextInfo()` and `Locale.getWeekInfo()`. Remove `WeekInfo.minimalDays`, which has been removed from the spec ([#447](https://github.com/elemento-java/elemento/issues/447))
+
 ## [2.8.0] - 2026-12-08
 
 ### Added
