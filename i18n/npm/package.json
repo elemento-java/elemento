@@ -1,6 +1,6 @@
 {
   "name": "@elemento-java/i18n",
-  "version": "2.8.0",
+  "version": "2.8.1-SNAPSHOT",
   "private": false,
   "description": "Sets up intl-messageformat and DOMPurify as globals for Elemento I18n (GWT and J2CL).",
   "keywords": [
@@ -33,7 +33,7 @@
     ".": "./index.js"
   },
   "dependencies": {
-    "@elemento-java/safehtml": "2.8.0"
+    "@elemento-java/safehtml": "2.8.1-SNAPSHOT"
   },
   "peerDependencies": {
     "intl-messageformat": "^12.2.1"
