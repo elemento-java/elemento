@@ -30,7 +30,7 @@
     <artifactId>elemento-i18n-sample-library</artifactId>
     <packaging>gwt-lib</packaging>
     <name>Elemento I18n Sample Library</name>
-    <description>A small widget library with its own message bundle (namespace 'widgets'), standing in for PatternFly Java</description>
+    <description>A small widget library with its own message bundle (namespace 'widgets'), standing in for a third-party widget library</description>
 
     <dependencies>
         <dependency>
