@@ -32,10 +32,6 @@
     <name>Elemento I18n Processor Common</name>
     <description>Message validation and fragment model shared by the i18n annotation processor and Maven plugin</description>
 
-    <properties>
-        <version.gson>2.15.0</version.gson>
-    </properties>
-
     <dependencies>
         <dependency>
             <groupId>com.ibm.icu</groupId>
@@ -44,7 +40,6 @@
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
-            <version>${version.gson}</version>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>

@@ -1,0 +1,16 @@
+{
+  "namespace": "lib",
+  "bundle": "LibMessages",
+  "messages": {
+    "lib.LibMessages.empty": {
+      "text": "No results",
+      "description": "Description of lib.LibMessages.empty",
+      "arguments": []
+    },
+    "lib.LibMessages.save": {
+      "text": "Save",
+      "description": "Description of lib.LibMessages.save",
+      "arguments": []
+    }
+  }
+}
