@@ -130,6 +130,7 @@
         <module>router-processor</module>
         <module>router-processor-cdi</module>
         <module>router-processor-common</module>
+        <module>safehtml</module>
         <module>svg</module>
     </modules>
 
@@ -347,6 +348,7 @@
                         <include>${project.groupId}:elemento-logger</include>
                         <include>${project.groupId}:elemento-mathml</include>
                         <include>${project.groupId}:elemento-router</include>
+                        <include>${project.groupId}:elemento-safehtml</include>
                         <include>${project.groupId}:elemento-svg</include>
                         <include>com.google.elemental2:*</include>
                         <include>org.gwtproject.event:gwt-event</include>
@@ -615,6 +617,10 @@
                                                 <exclude name="package-*.html"/>
                                             </fileset>
                                             <fileset dir="router/target/reports/apidocs/org/jboss/elemento">
+                                                <exclude name="**/class-use/**"/>
+                                                <exclude name="package-*.html"/>
+                                            </fileset>
+                                            <fileset dir="safehtml/target/reports/apidocs/org/jboss/elemento">
                                                 <exclude name="**/class-use/**"/>
                                                 <exclude name="package-*.html"/>
                                             </fileset>

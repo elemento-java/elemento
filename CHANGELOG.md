@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Add `elemento-safehtml`, which sanitizes untrusted HTML with [DOMPurify](https://github.com/cure53/DOMPurify) and returns `SafeHtml`. Callers define their own allow-list with the immutable `SanitizerConfig`. DOMPurify is an npm peer dependency, set up by the new npm package `@elemento-java/safehtml` ([#428](https://github.com/elemento-java/elemento/issues/428))
+
 ## [2.7.1] - 2026-12-07
 
 ### Changed
