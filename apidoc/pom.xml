@@ -60,6 +60,10 @@
         </dependency>
         <dependency>
             <groupId>org.jboss.elemento</groupId>
+            <artifactId>elemento-safehtml</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.jboss.elemento</groupId>
             <artifactId>elemento-svg</artifactId>
         </dependency>
     </dependencies>
@@ -120,6 +124,9 @@
                                         <include name="**/*.java"/>
                                     </fileset>
                                     <fileset dir="../router/src/main/java/org/jboss/elemento/">
+                                        <include name="**/*.java"/>
+                                    </fileset>
+                                    <fileset dir="../safehtml/src/main/java/org/jboss/elemento/">
                                         <include name="**/*.java"/>
                                     </fileset>
                                     <fileset dir="../svg/src/main/java/org/jboss/elemento/">

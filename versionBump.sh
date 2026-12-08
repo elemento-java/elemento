@@ -108,3 +108,7 @@ mvn --quiet install  &> /dev/null
 cd "${script_dir}"
 msg "Update version to ${CYAN}${NEW_VERSION}${NOFORMAT}"
 mvn --quiet versions:set -DnewVersion="${NEW_VERSION}" -P apidoc &> /dev/null
+msg "Update npm package versions to ${CYAN}${NEW_VERSION}${NOFORMAT}"
+for npm_dir in safehtml/npm; do
+  (cd "${script_dir}/${npm_dir}" && npm version "${NEW_VERSION}" --no-git-tag-version --allow-same-version &> /dev/null)
+done

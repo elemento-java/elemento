@@ -6,9 +6,10 @@ Elemento simplifies working with [Elemental2](https://github.com/google/elementa
 
 - Type safe [builders](https://elemento-java.github.io/builder-api.html), [event handlers](https://elemento-java.github.io/event-handlers.html) and [CSS selectors](https://elemento-java.github.io/selectors.html)
 - [Helper methods](https://elemento-java.github.io/dom.html) to manipulate the DOM tree
-- Simple, non-invasive, slash-based [router](https://elemento-java.github.io/router.html) with support for parameters and asynchronous loaders (`/a/:b/c`)
+- Sanitize untrusted HTML with [DOMPurify](https://elemento-java.github.io/safehtml.html) and get `SafeHtml` back, using your own allow-list
 - Execute [asynchronous tasks](https://elemento-java.github.io/flow.html) in parallel, in sequence, or as long as a certain condition is met.
 - Thin [logging](https://elemento-java.github.io/logger.html) wrapper around `console.log` using categories, log levels, and a predefined log format.
+- Simple, non-invasive, slash-based [router](https://elemento-java.github.io/router.html) with support for parameters and asynchronous loaders (`/a/:b/c`)
 - Support of the [Intl](https://elemento-java.github.io/intl.html) JavaScript API
 - Ready to be used with [GWT](https://www.gwtproject.org/) and [J2CL](https://github.com/google/j2cl)
 - Minimal dependencies
