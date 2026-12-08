@@ -106,6 +106,9 @@ jobs:
       - name: Publish @elemento-java/safehtml
         working-directory: safehtml/npm
         run: npm publish --access public
+      - name: Publish @elemento-java/i18n
+        working-directory: i18n/npm
+        run: npm publish --access public
 
   publish-apidocs:
     name: Build API Documentation

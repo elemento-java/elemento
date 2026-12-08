@@ -48,6 +48,10 @@
         </dependency>
         <dependency>
             <groupId>org.jboss.elemento</groupId>
+            <artifactId>elemento-i18n</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.jboss.elemento</groupId>
             <artifactId>elemento-logger</artifactId>
         </dependency>
         <dependency>
@@ -112,6 +116,9 @@
                                         <include name="**/*.java"/>
                                     </fileset>
                                     <fileset dir="../flow/src/main/java/org/jboss/elemento/">
+                                        <include name="**/*.java"/>
+                                    </fileset>
+                                    <fileset dir="../i18n/src/main/java/org/jboss/elemento/">
                                         <include name="**/*.java"/>
                                     </fileset>
                                     <fileset dir="../intl/src/main/java/org/jboss/elemento/">

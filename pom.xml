@@ -95,6 +95,7 @@
         <version.elemental2>1.4.0</version.elemental2>
         <version.gwt.event>1.0.0-RC1</version.gwt.event>
         <version.gwt.safehtml>1.0.0-RC1</version.gwt.safehtml>
+        <version.icu4j>79.1</version.icu4j>
         <version.junit>6.1.3</version.junit>
 
         <!-- Plugin versions -->
@@ -130,6 +131,7 @@
         <module>router-processor</module>
         <module>router-processor-cdi</module>
         <module>router-processor-common</module>
+        <module>i18n</module>
         <module>safehtml</module>
         <module>svg</module>
     </modules>
@@ -344,6 +346,7 @@
                     <includes>
                         <include>${project.groupId}:elemento-core</include>
                         <include>${project.groupId}:elemento-flow</include>
+                        <include>${project.groupId}:elemento-i18n</include>
                         <include>${project.groupId}:elemento-intl</include>
                         <include>${project.groupId}:elemento-logger</include>
                         <include>${project.groupId}:elemento-mathml</include>
@@ -601,6 +604,10 @@
                                                 <exclude name="package-*.html"/>
                                             </fileset>
                                             <fileset dir="flow/target/reports/apidocs/org/jboss/elemento">
+                                                <exclude name="**/class-use/**"/>
+                                                <exclude name="package-*.html"/>
+                                            </fileset>
+                                            <fileset dir="i18n/target/reports/apidocs/org/jboss/elemento">
                                                 <exclude name="**/class-use/**"/>
                                                 <exclude name="package-*.html"/>
                                             </fileset>
