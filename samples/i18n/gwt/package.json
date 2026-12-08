@@ -1,0 +1,19 @@
+{
+  "name": "i18n-sample-gwt",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vp build --mode development",
+    "prod": "vp build"
+  },
+  "dependencies": {
+    "@elemento-java/i18n": "file:../../../i18n/npm",
+    "dompurify": "^3.5.1",
+    "intl-messageformat": "^12.2.1"
+  },
+  "devDependencies": {
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "packageManager": "pnpm@12.26.0"
+}

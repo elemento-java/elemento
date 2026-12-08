@@ -20,10 +20,8 @@ import jsinterop.annotations.JsType;
 import jsinterop.base.JsPropertyMap;
 
 /** Native binding for the global {@code DOMPurify} object. */
-@JsType(isNative = true, namespace = JsPackage.GLOBAL, name = DOMPurify.GLOBAL_NAME)
+@JsType(isNative = true, namespace = JsPackage.GLOBAL, name = Sanitizer.DOMPURIFY)
 final class DOMPurify {
-
-    static final String GLOBAL_NAME = "DOMPurify";
 
     static native String sanitize(String dirty);
 

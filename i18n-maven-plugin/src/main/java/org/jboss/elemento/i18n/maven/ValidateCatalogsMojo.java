@@ -44,7 +44,7 @@ public class ValidateCatalogsMojo extends AbstractI18nMojo {
 
     /**
      * The namespaces the catalogs translate. All namespaces if empty. Keys of other namespaces count as orphaned. Use
-     * it to build a catalog artifact for a library, e.g. {@code pfj}.
+     * it to build a catalog artifact for a library, e.g. {@code widgets}.
      */
     @Parameter
     List<String> namespaces;

@@ -57,6 +57,7 @@
         <module>dist</module>
         <module>flow</module>
         <module>music</module>
+        <module>i18n</module>
         <module>todo</module>
     </modules>
 
@@ -67,6 +68,33 @@
                 <artifactId>elemento-flow-sample</artifactId>
                 <version>${project.version}</version>
                 <classifier>resources</classifier>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>elemento-i18n-sample-common</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>elemento-i18n-sample-gwt</artifactId>
+                <version>${project.version}</version>
+                <classifier>resources</classifier>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>elemento-i18n-sample-j2cl</artifactId>
+                <version>${project.version}</version>
+                <classifier>resources</classifier>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>elemento-i18n-sample-library</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>elemento-i18n-sample-library-de</artifactId>
+                <version>${project.version}</version>
             </dependency>
             <dependency>
                 <groupId>${project.groupId}</groupId>

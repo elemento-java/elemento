@@ -1,0 +1,5 @@
+{
+  "widgets.TableMessages.empty": "Keine Ergebnisse gefunden",
+  "widgets.TableMessages.range": "{first}–{last} von {total}",
+  "widgets.TableMessages.selected": "{count, plural, =0 {Nichts ausgewählt} one {# Zeile ausgewählt} other {# Zeilen ausgewählt}}"
+}

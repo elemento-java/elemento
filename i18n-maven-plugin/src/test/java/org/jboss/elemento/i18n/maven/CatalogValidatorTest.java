@@ -37,7 +37,7 @@ class CatalogValidatorTest {
 
     private static final String TITLE = "app.AppMessages.title";
     private static final String ITEMS = "app.AppMessages.items";
-    private static final String EMPTY = "pfj.Table.empty";
+    private static final String EMPTY = "widgets.Table.empty";
     private static final Map<String, String> COMPLETE = Map.of(TITLE, "Titel", ITEMS,
             "{count, plural, one {# Eintrag} other {# Einträge}}", EMPTY, "Keine Ergebnisse");
 
@@ -48,7 +48,7 @@ class CatalogValidatorTest {
         Path classes = directory(temp, Map.of(
                 "META-INF/elemento-i18n/app.AppMessages.json", fragment("app", "AppMessages",
                         message(TITLE, "Title"), message(ITEMS, "{count, plural, one {# item} other {# items}}", "count")),
-                "META-INF/elemento-i18n/pfj.Table.json", fragment("pfj", "Table", message(EMPTY, "No results"))));
+                "META-INF/elemento-i18n/widgets.Table.json", fragment("widgets", "Table", message(EMPTY, "No results"))));
         fragments = Fragments.load(List.of(classes));
     }
 
@@ -71,11 +71,11 @@ class CatalogValidatorTest {
 
     @Test
     void reportsKeysOfOtherNamespacesAsOrphaned() {
-        ValidationReport report = validate(Set.of("pfj"), List.of(catalog("de.json", "de",
+        ValidationReport report = validate(Set.of("widgets"), List.of(catalog("de.json", "de",
                 Map.of(EMPTY, "Keine Ergebnisse", TITLE, "Titel"))), List.of(), false);
 
         assertEquals(List.of("de.json: '" + TITLE + "' belongs to namespace 'app', which this build doesn't translate "
-                + "(namespaces: [pfj])"), report.errors());
+                + "(namespaces: [widgets])"), report.errors());
         assertEquals(List.of(), report.warnings());
     }
 
@@ -135,7 +135,7 @@ class CatalogValidatorTest {
 
     @Test
     void missingTranslationsOnlyCountTheConfiguredNamespaces() {
-        ValidationReport report = validate(Set.of("pfj"), List.of(catalog("de.json", "de",
+        ValidationReport report = validate(Set.of("widgets"), List.of(catalog("de.json", "de",
                 Map.of(EMPTY, "Keine Ergebnisse"))), List.of(), true);
 
         assertEquals(List.of(), report.errors());
@@ -146,7 +146,7 @@ class CatalogValidatorTest {
         ValidationReport report = validate(Set.of(),
                 List.of(catalog("de.json", "de", Map.of(TITLE, "Titel", ITEMS, "{count} Einträge")),
                         catalog("de-AT.json", "de-AT", Map.of(TITLE, "Überschrift"))),
-                List.of(catalog("pfj-de.jar", "de", Map.of(EMPTY, "Keine Ergebnisse"))), true);
+                List.of(catalog("widgets-de.jar", "de", Map.of(EMPTY, "Keine Ergebnisse"))), true);
 
         assertEquals(List.of(), report.errors());
     }
@@ -164,20 +164,21 @@ class CatalogValidatorTest {
     @Test
     void problemsOfArtifactsAreWarnings() {
         ValidationReport report = validate(Set.of(), List.of(catalog("de.json", "de", Map.of(TITLE, "Titel",
-                ITEMS, "{count} Einträge"))), List.of(catalog("pfj-de.jar", "de", Map.of(EMPTY, "Keine {results}",
-                "pfj.Table.gone", "Weg"))), true);
+                ITEMS, "{count} Einträge"))), List.of(catalog("widgets-de.jar", "de", Map.of(EMPTY, "Keine {results}",
+                "widgets.Table.gone", "Weg"))), true);
 
         assertEquals(List.of(), report.errors());
         assertEquals(2, report.warnings().size(), report.warnings().toString());
-        assertTrue(report.warnings().contains("pfj-de.jar: unknown key 'pfj.Table.gone' (a different library version?)"));
-        assertTrue(report.warnings().stream().anyMatch(warning -> warning.startsWith("pfj-de.jar: " + EMPTY + ": ")
+        assertTrue(report.warnings()
+                .contains("widgets-de.jar: unknown key 'widgets.Table.gone' (a different library version?)"));
+        assertTrue(report.warnings().stream().anyMatch(warning -> warning.startsWith("widgets-de.jar: " + EMPTY + ": ")
                 && warning.endsWith("(override it in your catalog)")), report.warnings().toString());
     }
 
     @Test
     void ignoresProblemsOfArtifactsTheApplicationOverrides() {
         ValidationReport report = validate(Set.of(), List.of(catalog("de.json", "de", COMPLETE)),
-                List.of(catalog("pfj-de.jar", "de", Map.of(EMPTY, "Keine {results}"))), true);
+                List.of(catalog("widgets-de.jar", "de", Map.of(EMPTY, "Keine {results}"))), true);
 
         assertEquals(List.of(), report.errors());
         assertEquals(List.of(), report.warnings());
