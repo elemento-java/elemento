@@ -24,6 +24,10 @@ import java.lang.annotation.Target;
 /**
  * Marks members that must not be compiled by J2CL or GWT. Both compilers strip members annotated with an annotation named
  * {@code GwtIncompatible}, regardless of its package.
+ * <p>
+ * Each module that needs this annotation has its own package-private copy (by design, not drift): the compilers match the
+ * simple name only, so a shared class would add no functionality, but would add public API and a dependency between
+ * modules.
  */
 @Documented
 @Retention(RetentionPolicy.CLASS)
