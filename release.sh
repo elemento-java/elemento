@@ -145,6 +145,10 @@ msg "   4. ${CYAN}Commit${NOFORMAT} and ${CYAN}push${NOFORMAT} to origin (which 
 msg "   5. Bump the version to ${CYAN}${SNAPSHOT_VERSION}${NOFORMAT}"
 msg "   6. ${CYAN}Commit${NOFORMAT} and ${CYAN}push${NOFORMAT} to origin"
 msg ""
+# TODO: Remove this reminder once @elemento-java/safehtml has been published by the release workflow
+msg "${YELLOW}Before you continue:${NOFORMAT} Make sure the ${CYAN}trusted publisher${NOFORMAT} for ${CYAN}@elemento-java/safehtml${NOFORMAT} is set up"
+msg "at https://www.npmjs.com/package/@elemento-java/safehtml/access (the first version may need a manual 'npm publish')."
+msg ""
 echo "Do you wish to continue?"
 select yn in "Yes" "No"; do
     case $yn in
