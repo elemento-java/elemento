@@ -35,7 +35,7 @@
     <properties>
         <version.compile.testing>0.24.0</version.compile.testing>
         <version.javapoet>0.23.0</version.javapoet>
-        <version.jspecify>1.0.0</version.jspecify>
+        <version.jspecify>1.0.1</version.jspecify>
         <version.truth>1.4.5</version.truth>
     </properties>
 
