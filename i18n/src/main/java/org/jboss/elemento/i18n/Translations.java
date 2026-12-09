@@ -28,6 +28,11 @@ import static java.util.Objects.requireNonNull;
 /**
  * The translated messages of one catalog for one locale, keyed by message key ({@code <namespace>.<Bundle>.<method>}).
  * Instances are immutable.
+ * <p>
+ * {@code Translations} only hold the messages; looking them up and formatting them is the job of {@link Catalog}, which
+ * holds a chain of {@code Translations}, most specific first. {@link I18n#load(String, String[], java.util.function.Function)
+ * I18n.load(...)} creates one per fetched catalog with {@link #fromRaw(String, Map)} and installs them in the catalog. In
+ * unit tests, create them with the constructor and pass them to {@link Catalog#install(String, List)}.
  */
 public final class Translations {
 

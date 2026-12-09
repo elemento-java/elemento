@@ -32,16 +32,20 @@ import static java.util.Objects.requireNonNull;
  * {@link #formatHtml(String, String, Map)}; most applications never use this class directly, but call
  * {@link I18n#load(String, String[], java.util.function.Function) I18n.load(...)}.
  * <p>
- * The catalog holds a chain of {@link Translations}, most specific first, and the locale used to format messages. A message
- * is looked up along the chain:
+ * The catalog holds a chain of {@link Translations}, most specific first, and the locale used to format messages. Each
+ * {@code Translations} is one catalog: the messages of one locale. {@code I18n.load(...)} installs one per catalog it
+ * fetched, e.g. {@code [de-AT, de]} for {@code "de-AT"}. The application's and the libraries' texts for a locale are
+ * already merged into one catalog by the {@code merge-catalogs} goal of {@code elemento-i18n-maven-plugin}.
+ * <p>
+ * A message is looked up along the chain:
  * <ol>
  * <li>The first translation in the chain that contains the key is used.</li>
  * <li>If a translation is broken (invalid ICU syntax, wrong arguments), it is logged and skipped.</li>
  * <li>If no translation applies, the compiled-in English text is used.</li>
  * <li>If even the English text is broken, the key is returned and an error is logged.</li>
  * </ol>
- * Several translations for the same locale (e.g. the application's and a library's) can be installed together; they are
- * looked up in order.
+ * Every message is formatted with the catalog's {@link #locale()}, not with the locale of the {@code Translations} it
+ * comes from. Requesting {@code "de-CH"} with only a {@code de} catalog gives German texts with Swiss numbers.
  * <p>
  * In the browser, messages are formatted with intl-messageformat. On the JVM (unit tests), they are formatted with ICU4J,
  * which then has to be on the test classpath.

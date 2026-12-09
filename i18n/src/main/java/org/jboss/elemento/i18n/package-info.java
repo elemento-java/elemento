@@ -24,7 +24,9 @@
  * the {@link org.jboss.elemento.i18n.Catalog}.
  * <p>
  * In the browser, messages are formatted with intl-messageformat, which must be available as global
- * {@code IntlMessageFormat}; the npm package {@code @elemento-java/i18n} sets it up together with DOMPurify. On the JVM,
- * messages are formatted with ICU4J, which unit tests then need on their classpath.
+ * {@code IntlMessageFormat}; the npm package {@code @elemento-java/i18n} sets it up together with DOMPurify. This applies
+ * to the compiled-in English texts as well: they are formatted the same way, so the global is required even if no
+ * translations are installed. On the JVM, messages are formatted with ICU4J, which unit tests then need on their
+ * classpath.
  */
 package org.jboss.elemento.i18n;
