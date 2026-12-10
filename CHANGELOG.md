@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.8.2] - 2026-12-10
+
 ### Fixed
 
 - Declare `dompurify` as peer dependency of the npm package `@elemento-java/i18n`, forwarding the peer of `@elemento-java/safehtml`. Package managers now warn about a missing `dompurify` or install it, instead of failing at runtime on the first rich-text message ([#452](https://github.com/elemento-java/elemento/issues/452))
@@ -1582,7 +1584,8 @@ Switch to Apache2 license
 - for dependency upgrades
 -->
 
-[Unreleased]: https://github.com/elemento-java/elemento/compare/v2.8.1...HEAD
+[Unreleased]: https://github.com/elemento-java/elemento/compare/v2.8.2...HEAD
+[2.8.2]: https://github.com/elemento-java/elemento/compare/v2.8.1...v2.8.2
 [2.8.1]: https://github.com/elemento-java/elemento/compare/v2.8.0...v2.8.1
 [2.8.0]: https://github.com/elemento-java/elemento/compare/v2.7.1...v2.8.0
 [2.7.1]: https://github.com/elemento-java/elemento/compare/v2.7.0...v2.7.1
