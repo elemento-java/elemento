@@ -21,6 +21,7 @@ import org.jboss.elemento.sample.i18n.library.TableFooter;
 import elemental2.dom.HTMLElement;
 
 import static org.jboss.elemento.Elements.code;
+import static org.jboss.elemento.Elements.h;
 import static org.jboss.elemento.Elements.p;
 import static org.jboss.elemento.Elements.section;
 import static org.jboss.elemento.Elements.table;
@@ -29,7 +30,6 @@ import static org.jboss.elemento.Elements.td;
 import static org.jboss.elemento.Elements.th;
 import static org.jboss.elemento.Elements.thead;
 import static org.jboss.elemento.Elements.tr;
-import static org.jboss.elemento.Elements.h;
 import static org.jboss.elemento.sample.i18n.common.AppMessages.appMessages;
 import static org.jboss.elemento.sample.i18n.common.ShowcaseMessages.showcaseMessages;
 
