@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- Declare `dompurify` as peer dependency of the npm package `@elemento-java/i18n`, forwarding the peer of `@elemento-java/safehtml`. Package managers now warn about a missing `dompurify` or install it, instead of failing at runtime on the first rich-text message ([#452](https://github.com/elemento-java/elemento/issues/452))
+
 ## [2.8.1] - 2026-12-08
 
 ### Added
