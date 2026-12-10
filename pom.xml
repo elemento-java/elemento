@@ -158,6 +158,10 @@
                     <version>${version.editorconfig.plugin}</version>
                     <configuration>
                         <excludes>
+                            <exclude>.claude/**</exclude>
+                            <exclude>.serena/**</exclude>
+                            <exclude>.superpowers/**</exclude>
+                            <exclude>.worktrees/**</exclude>
                             <exclude>mvnw.cmd</exclude>
                             <exclude>**/.parcel-cache/**</exclude>
                             <exclude>**/node/**</exclude>
@@ -201,30 +205,17 @@
                             <licenseSet>
                                 <header>build-config/src/main/resources/etc/license.txt</header>
                                 <excludes>
-                                    <exclude>degraph-style.json</exclude>
-                                    <exclude>dependency-graph.dot</exclude>
-                                    <exclude>CODEOWNERS</exclude>
-                                    <exclude>LICENSE</exclude>
-                                    <exclude>README.md</exclude>
+                                    <exclude>.claude/**</exclude>
                                     <exclude>.serena/**</exclude>
-                                    <exclude>**/*.ftl</exclude>
-                                    <exclude>**/*.mp4</exclude>
+                                    <exclude>.superpowers/**</exclude>
+                                    <exclude>.worktrees/**</exclude>
+                                    <exclude>dependency-graph.dot</exclude>
                                     <exclude>**/*.pem</exclude>
-                                    <exclude>**/*.png</exclude>
                                     <exclude>**/*license*.txt</exclude>
-                                    <exclude>**/.dockerignore</exclude>
                                     <exclude>**/.parcel-cache/**</exclude>
-                                    <exclude>**/banner.txt</exclude>
-                                    <exclude>**/cert.pem</exclude>
-                                    <exclude>**/Dockerfile*</exclude>
-                                    <exclude>**/js-cookie.js</exclude>
-                                    <exclude>**/key.pem</exclude>
-                                    <exclude>**/node/**</exclude>
-                                    <exclude>**/node_modules/**</exclude>
                                     <exclude>**/pnpm-lock.yaml</exclude>
                                     <exclude>**/src/demo/java/**</exclude>
                                     <exclude>**/src/test/resources/**/*.java</exclude>
-                                    <exclude>**/yarn.lock</exclude>
                                 </excludes>
                             </licenseSet>
                         </licenseSets>
@@ -278,10 +269,10 @@
                                 <version>${maven.min.version}</version>
                             </requireMavenVersion>
                             <requireJavaVersion>
-                                <message>To build this project JDK ${maven.compiler.source} (or greater) is required.
+                                <message>To build this project JDK ${maven.compiler.release} (or greater) is required.
                                     Please install it.
                                 </message>
-                                <version>${maven.compiler.source}</version>
+                                <version>${maven.compiler.release}</version>
                             </requireJavaVersion>
                         </rules>
                     </configuration>
