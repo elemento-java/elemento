@@ -36,6 +36,7 @@
     "@elemento-java/safehtml": "2.8.2-SNAPSHOT"
   },
   "peerDependencies": {
+    "dompurify": "^3.5.1",
     "intl-messageformat": "^12.2.1"
   }
 }

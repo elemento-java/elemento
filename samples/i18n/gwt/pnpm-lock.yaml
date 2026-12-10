@@ -235,6 +235,7 @@ packages:
   '@elemento-java/i18n@file:../../../i18n/npm':
     resolution: {directory: ../../../i18n/npm, type: directory}
     peerDependencies:
+      dompurify: ^3.5.1
       intl-messageformat: ^12.2.1
 
   '@elemento-java/safehtml@file:../../../safehtml/npm':
@@ -1151,9 +1152,8 @@ snapshots:
   '@elemento-java/i18n@file:../../../i18n/npm(dompurify@3.5.1)(intl-messageformat@12.2.1)':
     dependencies:
       '@elemento-java/safehtml': file:../../../safehtml/npm(dompurify@3.5.1)
+      dompurify: 3.5.1
       intl-messageformat: 12.2.1
-    transitivePeerDependencies:
-      - dompurify
 
   '@elemento-java/safehtml@file:../../../safehtml/npm(dompurify@3.5.1)':
     dependencies:
