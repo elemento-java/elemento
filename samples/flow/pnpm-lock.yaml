@@ -198,8 +198,8 @@ importers:
   .:
     dependencies:
       '@patternfly-java/core':
-        specifier: 0.17.0
-        version: 0.17.0(@patternfly/patternfly@6.7.0)
+        specifier: 0.18.0
+        version: 0.18.0(@elemento-java/i18n@2.8.2(dompurify@3.5.1)(intl-messageformat@12.2.1))(@patternfly/patternfly@6.7.0)
       '@patternfly/patternfly':
         specifier: 6.7.0
         version: 6.7.0
@@ -230,6 +230,17 @@ packages:
 
   '@blazediff/core@1.10.0':
     resolution: {integrity: sha512-AOQff0zgR7cGsZL+4E7hVkmujoPUpm0J9xzWGWZj5wCjd3gmxESXAPfKyuzs93VdpQNFhHlBhfOjrcZ+XTERtQ==}
+
+  '@elemento-java/i18n@2.8.2':
+    resolution: {integrity: sha512-bHvWdHznqQtarP5jz2qd0pf14sn5KwVp9gozN2/tABWT5msTdj0hOMdFBE/uHRVRCNdwrzq6j/Bi8uFR8MqpTQ==}
+    peerDependencies:
+      dompurify: ^3.5.1
+      intl-messageformat: ^12.2.1
+
+  '@elemento-java/safehtml@2.8.2':
+    resolution: {integrity: sha512-ZdsGVgiURC+HpzEU2agcQAtlE6QbYlUMEBQm5BL3sPjyZCzlFWCUpO3pcAWnLo2yNGFD3d07Mnpq4/oNcXqxFg==}
+    peerDependencies:
+      dompurify: ^3.5.1
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -386,6 +397,15 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@formatjs/fast-memoize@3.1.8':
+    resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
+
+  '@formatjs/icu-messageformat-parser@3.5.23':
+    resolution: {integrity: sha512-iB1fYfhtSGd8uH9A8b1m01Ujcv6QtQnJasefP3jPApmz72L/zNipzf3BdoinTMd1xuviVChjUJWL60iTwjUQ+w==}
+
+  '@formatjs/icu-skeleton-parser@2.1.13':
+    resolution: {integrity: sha512-IdAJ9NrHn7AF0zqncD9UpxQozTYyJtbwwrZnJMEKVxTcOOXtVkUb2XYTpNOGTAv58NCsk0rjRB9G+i2SvBmGAQ==}
 
   '@jridgewell/resolve-uri@3.1.3':
     resolution: {integrity: sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g==}
@@ -652,9 +672,10 @@ packages:
     resolution: {integrity: sha512-8gNwgIg89/v9asupdwKOOapwDbDBDsLO9h9YYGCbg7oUe6UECENHST/4r92L5kwOOR+y853P2SI190gWru4K4g==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
 
-  '@patternfly-java/core@0.17.0':
-    resolution: {integrity: sha512-k4AgKz2Raq0oJ/qUd3f7XmJcnforns1OubASz6YDgzUmMXojqmayV2yIKj057KSGCXl1HdUq1A7zB4VpaUVfEQ==}
+  '@patternfly-java/core@0.18.0':
+    resolution: {integrity: sha512-ivSy3DEim1i+BZhmP5Wt9GxDcLFD+5mOxZJMxxKQmBhr8B8l/4bWI9NmkFecG/x7zCL6ef2hRIf4nYv3NMmb7Q==}
     peerDependencies:
+      '@elemento-java/i18n': ^2.8.1
       '@patternfly/patternfly': ^6.6.1
 
   '@patternfly/patternfly@6.7.0':
@@ -736,6 +757,9 @@ packages:
 
   '@types/estree@1.0.11':
     resolution: {integrity: sha512-YBdNe5JcjYR0sPhJW1QIeRCmI11YhYvaRuGCs9+WCeTTb+Yhb2BE2XMe5/wAqF10FK5g3+q1PDhQABfT7aX0gg==}
+
+  '@types/trusted-types@2.0.7':
+    resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
 
   '@vitest/browser-preview@5.1.2':
     resolution: {integrity: sha512-yWYlm5Km1n/0k/NBy9tYO+XP6gqEIGzgcozaQUb2VI5CXFQVFVkmUNbXTgYeDHTn1Wmpry7WGuFJP55ZrvjymA==}
@@ -956,6 +980,9 @@ packages:
   dom-accessibility-api@0.5.16:
     resolution: {integrity: sha512-X7BJ2yElsnOJ30pZF4uIIDfBEVgF4XEBxL9Bxhy6dnrm5hkzqmsWHGTiHqRiITNhMyFLyAiWndIJP7Z1NTteDg==}
 
+  dompurify@3.5.1:
+    resolution: {integrity: sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==}
+
   es-module-lexer@2.3.2:
     resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
 
@@ -990,6 +1017,9 @@ packages:
     resolution: {integrity: sha512-5xoDfX+fL7faATnagmWPpbFtwh/R77WmMMqqHGS65C3vvB0YHrgF+B1YmZ3441tMj5n63k0212XNoJwzlhffQw==}
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
     os: [darwin]
+
+  intl-messageformat@12.2.1:
+    resolution: {integrity: sha512-GvlBHj5Blu0ro39QT/QEbX3I23GAYvDh9/B+l33NnXjmYe/UoqFgZjNZoqPa6QdWwAliP/i27y5JeKjFkqlbRA==}
 
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
@@ -1285,6 +1315,16 @@ snapshots:
 
   '@blazediff/core@1.10.0': {}
 
+  '@elemento-java/i18n@2.8.2(dompurify@3.5.1)(intl-messageformat@12.2.1)':
+    dependencies:
+      '@elemento-java/safehtml': 2.8.2(dompurify@3.5.1)
+      dompurify: 3.5.1
+      intl-messageformat: 12.2.1
+
+  '@elemento-java/safehtml@2.8.2(dompurify@3.5.1)':
+    dependencies:
+      dompurify: 3.5.1
+
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
 
@@ -1362,6 +1402,14 @@ snapshots:
 
   '@esbuild/win32-x64@0.28.2':
     optional: true
+
+  '@formatjs/fast-memoize@3.1.8': {}
+
+  '@formatjs/icu-messageformat-parser@3.5.23':
+    dependencies:
+      '@formatjs/icu-skeleton-parser': 2.1.13
+
+  '@formatjs/icu-skeleton-parser@2.1.13': {}
 
   '@jridgewell/resolve-uri@3.1.3': {}
 
@@ -1492,8 +1540,9 @@ snapshots:
 
   '@oxlint/plugins@1.97.0': {}
 
-  '@patternfly-java/core@0.17.0(@patternfly/patternfly@6.7.0)':
+  '@patternfly-java/core@0.18.0(@elemento-java/i18n@2.8.2(dompurify@3.5.1)(intl-messageformat@12.2.1))(@patternfly/patternfly@6.7.0)':
     dependencies:
+      '@elemento-java/i18n': 2.8.2(dompurify@3.5.1)(intl-messageformat@12.2.1)
       '@patternfly/patternfly': 6.7.0
 
   '@patternfly/patternfly@6.7.0': {}
@@ -1549,6 +1598,9 @@ snapshots:
   '@types/deep-eql@4.0.2': {}
 
   '@types/estree@1.0.11': {}
+
+  '@types/trusted-types@2.0.7':
+    optional: true
 
   '@vitest/browser-preview@5.1.2(@voidzero-dev/vite-plus-core@8.4.2000(esbuild@0.28.2))(vitest@5.1.2)':
     dependencies:
@@ -1703,6 +1755,10 @@ snapshots:
 
   dom-accessibility-api@0.5.16: {}
 
+  dompurify@3.5.1:
+    optionalDependencies:
+      '@types/trusted-types': 2.0.7
+
   es-module-lexer@2.3.2: {}
 
   esbuild@0.28.2:
@@ -1750,6 +1806,11 @@ snapshots:
 
   fsevents@2.3.3:
     optional: true
+
+  intl-messageformat@12.2.1:
+    dependencies:
+      '@formatjs/fast-memoize': 3.1.8
+      '@formatjs/icu-messageformat-parser': 3.5.23
 
   js-tokens@4.0.0: {}
 
