@@ -34,7 +34,7 @@
 
     <properties>
         <version.auto.common>1.2.2</version.auto.common>
-        <version.javapoet>0.23.0</version.javapoet>
+        <version.javapoet>0.24.0</version.javapoet>
     </properties>
 
     <dependencies>
