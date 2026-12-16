@@ -12,17 +12,22 @@ updates:
       interval: "daily"
 
   - package-ecosystem: "npm"
-    directory: "/docs"
-    schedule:
-      interval: "daily"
-
-  - package-ecosystem: "npm"
     directory: "/samples/dist"
     schedule:
       interval: "daily"
 
   - package-ecosystem: "npm"
     directory: "/samples/flow"
+    schedule:
+      interval: "daily"
+
+  - package-ecosystem: "npm"
+    directory: "/samples/i18n/gwt"
+    schedule:
+      interval: "daily"
+
+  - package-ecosystem: "npm"
+    directory: "/samples/i18n/j2cl"
     schedule:
       interval: "daily"
 
