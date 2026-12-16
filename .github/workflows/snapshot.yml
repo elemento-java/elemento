@@ -8,6 +8,7 @@ on:
 jobs:
   snapshot-bom:
     name: Publish BOM
+    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     env:
       MVN: ./mvnw --show-version --batch-mode --no-transfer-progress
