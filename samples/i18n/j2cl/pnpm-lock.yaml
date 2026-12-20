@@ -200,13 +200,13 @@ importers:
     dependencies:
       '@elemento-java/i18n':
         specifier: file:../../../i18n/npm
-        version: file:../../../i18n/npm(dompurify@3.5.1)(intl-messageformat@12.2.1)
+        version: file:../../../i18n/npm(dompurify@3.5.1)(intl-messageformat@12.2.2)
       dompurify:
         specifier: ^3.5.1
         version: 3.5.1
       intl-messageformat:
-        specifier: ^12.2.1
-        version: 12.2.1
+        specifier: 12.2.2
+        version: 12.2.2
     devDependencies:
       vite:
         specifier: 'catalog:'
@@ -849,8 +849,8 @@ packages:
     engines: {node: ^8.16.0 || ^10.6.0 || >=11.0.0}
     os: [darwin]
 
-  intl-messageformat@12.2.1:
-    resolution: {integrity: sha512-GvlBHj5Blu0ro39QT/QEbX3I23GAYvDh9/B+l33NnXjmYe/UoqFgZjNZoqPa6QdWwAliP/i27y5JeKjFkqlbRA==}
+  intl-messageformat@12.2.2:
+    resolution: {integrity: sha512-tDkCDsIeW9iuvFeowjsbwmGZbYUbnqVkanDlgkzUZl1H5Um7Tp7OJEHNeUpW5MQo5MxEM2XzPt8IZJ5TFv47YQ==}
 
   js-tokens@4.0.0:
     resolution: {integrity: sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ==}
@@ -1146,11 +1146,11 @@ snapshots:
 
   '@blazediff/core@1.10.0': {}
 
-  '@elemento-java/i18n@file:../../../i18n/npm(dompurify@3.5.1)(intl-messageformat@12.2.1)':
+  '@elemento-java/i18n@file:../../../i18n/npm(dompurify@3.5.1)(intl-messageformat@12.2.2)':
     dependencies:
       '@elemento-java/safehtml': file:../../../safehtml/npm(dompurify@3.5.1)
       dompurify: 3.5.1
-      intl-messageformat: 12.2.1
+      intl-messageformat: 12.2.2
 
   '@elemento-java/safehtml@file:../../../safehtml/npm(dompurify@3.5.1)':
     dependencies:
@@ -1522,7 +1522,7 @@ snapshots:
   fsevents@2.3.3:
     optional: true
 
-  intl-messageformat@12.2.1:
+  intl-messageformat@12.2.2:
     dependencies:
       '@formatjs/fast-memoize': 3.1.8
       '@formatjs/icu-messageformat-parser': 3.5.23

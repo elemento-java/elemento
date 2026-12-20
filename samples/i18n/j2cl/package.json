@@ -9,7 +9,7 @@
   "dependencies": {
     "@elemento-java/i18n": "file:../../../i18n/npm",
     "dompurify": "^3.5.1",
-    "intl-messageformat": "^12.2.1"
+    "intl-messageformat": "12.2.2"
   },
   "devDependencies": {
     "vite": "catalog:",
