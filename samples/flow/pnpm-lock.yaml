@@ -198,8 +198,8 @@ importers:
   .:
     dependencies:
       '@patternfly-java/core':
-        specifier: 0.18.0
-        version: 0.18.0(@elemento-java/i18n@2.8.2(dompurify@3.5.1)(intl-messageformat@12.2.2))(@patternfly/patternfly@6.7.0)
+        specifier: 0.19.0
+        version: 0.19.0(@elemento-java/i18n@2.8.2(dompurify@3.5.1)(intl-messageformat@12.2.2))(@patternfly/patternfly@6.7.0)
       '@patternfly/patternfly':
         specifier: 6.7.0
         version: 6.7.0
@@ -672,8 +672,8 @@ packages:
     resolution: {integrity: sha512-yOZ4Fq7szYty3KwAYADr66WhT27kwK41U26WgV08pWkp27WZFtdjuwJSzzgp5bTmSQe/q9DA1MU0W+j+KbXtZw==}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
 
-  '@patternfly-java/core@0.18.0':
-    resolution: {integrity: sha512-ivSy3DEim1i+BZhmP5Wt9GxDcLFD+5mOxZJMxxKQmBhr8B8l/4bWI9NmkFecG/x7zCL6ef2hRIf4nYv3NMmb7Q==}
+  '@patternfly-java/core@0.19.0':
+    resolution: {integrity: sha512-56spXWh0EQomefvyQTOrfJgz1WtkfiT8h+IrazSbjZkBmQarx4mFWf1PA8ULBO+nlKcRZeQvbEdO6ZMYLgqZLw==}
     peerDependencies:
       '@elemento-java/i18n': ^2.8.1
       '@patternfly/patternfly': ^6.6.1
@@ -1540,7 +1540,7 @@ snapshots:
 
   '@oxlint/plugins@1.98.0': {}
 
-  '@patternfly-java/core@0.18.0(@elemento-java/i18n@2.8.2(dompurify@3.5.1)(intl-messageformat@12.2.2))(@patternfly/patternfly@6.7.0)':
+  '@patternfly-java/core@0.19.0(@elemento-java/i18n@2.8.2(dompurify@3.5.1)(intl-messageformat@12.2.2))(@patternfly/patternfly@6.7.0)':
     dependencies:
       '@elemento-java/i18n': 2.8.2(dompurify@3.5.1)(intl-messageformat@12.2.2)
       '@patternfly/patternfly': 6.7.0
