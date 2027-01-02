@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "@elemento-java/i18n": "file:../../../i18n/npm",
-    "dompurify": "3.5.2",
+    "dompurify": "3.5.3",
     "intl-messageformat": "13.1.0"
   },
   "devDependencies": {
